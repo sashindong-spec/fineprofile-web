@@ -1,0 +1,52 @@
+# GitHub Pages 자동 배포 (사용하려면 .github/workflows/ 로 옮기세요 — README 참고)
+# GitHub Pages 미리보기 배포
+# main 브랜치에 올리면 자동으로 빌드해서 https://sashindong-spec.github.io/fineprofile-web/ 에 게시합니다.
+# - 서버가 없으므로 견적 양식은 "메일 작성 창 열기" 방식으로 동작합니다(PUBLIC_FORM_MODE=mailto).
+# - 검색엔진에는 노출되지 않습니다(noindex). 정식 오픈은 Cloudflare Pages + fineprofile.co.kr 로 합니다.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: /fineprofile-web
+          PUBLIC_FORM_MODE: mailto
+          # 저장소 Settings > Secrets and variables > Actions > Variables 에 넣으면 지도가 표시됩니다
+          PUBLIC_KAKAO_MAP_KEY: ${{ vars.PUBLIC_KAKAO_MAP_KEY }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

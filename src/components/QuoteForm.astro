@@ -2,16 +2,21 @@
 /**
  * 견적 문의 양식. /api/quote (Cloudflare Pages Function)로 전송합니다.
  * 실패하면 전화·이메일 안내가 표시됩니다. 동의 문구는 src/data/privacy.json에서 가져옵니다.
+ *
+ * PUBLIC_FORM_MODE=mailto 로 빌드하면(서버가 없는 GitHub Pages 미리보기용)
+ * 입력 내용을 담은 메일 작성 창을 엽니다. 도면은 메일에 직접 첨부합니다.
  */
 import products from '../data/products.json';
 import privacy from '../data/privacy.json';
 import { site, telHref } from '../lib/site';
 const items = [...products.items.map((p) => p.name), '프로파일 · 악세서리', '기타'];
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+import { MAX_UPLOAD_MB } from '../lib/upload';
+const mailtoMode = import.meta.env.PUBLIC_FORM_MODE === 'mailto';
 interface Props { id?: string }
 const { id = 'quoteForm' } = Astro.props;
 ---
-<form class="form" id={id} action="/api/quote" method="post" enctype="multipart/form-data" novalidate data-quote-form>
+<form class="form" id={id} action="/api/quote" method="post" enctype="multipart/form-data" novalidate data-quote-form data-max-mb={MAX_UPLOAD_MB} data-mode={mailtoMode ? 'mailto' : 'api'} data-email={site.email}>
   <h3>견적 문의</h3>
   <p class="req-note"><span aria-hidden="true">*</span> 표시는 필수 항목입니다.</p>
 
@@ -28,9 +33,13 @@ const { id = 'quoteForm' } = Astro.props;
   <label>수량<input name="qty" inputmode="numeric" placeholder="예: 3대" /></label>
   <label class="full">희망 납기<input name="due" type="date" /></label>
   <label class="full">요청 내용 (사양 · 설치 장소 등)<textarea name="msg"></textarea></label>
-  <label class="full">도면 첨부 <span class="hint">DWG · DXF · STEP · PDF · 이미지, 합계 최대 20MB</span>
-    <input name="files" type="file" multiple accept=".dwg,.dxf,.step,.stp,.pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf" />
-  </label>
+  {mailtoMode ? (
+    <p class="full mailto-note">버튼을 누르면 입력하신 내용이 담긴 메일 작성 창이 열립니다. <strong>도면 파일은 그 메일에 첨부</strong>해 주세요.</p>
+  ) : (
+    <label class="full">도면 첨부 <span class="hint">DWG · DXF · STEP · PDF · 이미지, 합계 최대 {MAX_UPLOAD_MB}MB</span>
+      <input name="files" type="file" multiple accept=".dwg,.dxf,.step,.stp,.pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf" />
+    </label>
+  )}
 
   <!-- 스팸 방지용 숨은 칸: 사람은 비워 둡니다 -->
   <div class="hp" aria-hidden="true">
@@ -61,8 +70,9 @@ const { id = 'quoteForm' } = Astro.props;
 {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <script>
-  const MAX = 20 * 1024 * 1024;
   document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach((form) => {
+    const maxMb = Number(form.dataset.maxMb) || 20;
+    const MAX = maxMb * 1024 * 1024;
     const msg = form.querySelector<HTMLElement>('[data-msg]')!;
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     // 입력하면 오류 표시 해제
@@ -93,11 +103,24 @@ const { id = 'quoteForm' } = Astro.props;
         (bad as HTMLInputElement).focus();
         return;
       }
+      // 서버 없는 미리보기: 메일 작성 창 열기 (프로토타입과 같은 방식)
+      if (form.dataset.mode === 'mailto') {
+        const d = new FormData(form);
+        if (String(d.get('website') ?? '') !== '') return;
+        const v = (k: string) => String(d.get(k) ?? '').trim() || '-';
+        const body = ['[홈페이지 견적 문의]', `회사명: ${v('company')}`, `담당자: ${v('name')}`, `연락처: ${v('phone')}`, `이메일: ${v('email')}`,
+          `품목: ${v('item')}`, `수량: ${v('qty')}`, `희망 납기: ${v('due')}`, '', '요청 내용:', v('msg'), '', '※ 도면 파일을 이 메일에 첨부해 주세요.'].join('\n');
+        const subject = `[견적문의] ${v('company')} - ${d.get('item') || '품목 미선택'}`;
+        msg.className = 'msg';
+        msg.innerHTML = `메일 작성 창을 열었습니다. 도면을 첨부해 보내주세요.<br>창이 열리지 않으면 <a href="mailto:${form.dataset.email}">${form.dataset.email}</a>로 직접 보내시거나 <a href="tel:031-366-1136">031-366-1136</a>으로 전화 주세요.`;
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
       const files = (form.elements.namedItem('files') as HTMLInputElement).files;
       const total = files ? Array.from(files).reduce((s, f) => s + f.size, 0) : 0;
       if (total > MAX) {
         msg.className = 'msg err';
-        msg.textContent = `첨부 파일이 ${(total / 1048576).toFixed(1)}MB입니다. 합계 20MB 이하로 줄이거나 이메일로 보내주세요.`;
+        msg.textContent = `첨부 파일이 ${(total / 1048576).toFixed(1)}MB입니다. 합계 ${maxMb}MB 이하로 줄이거나 이메일로 보내주세요.`;
         return;
       }
 
@@ -143,6 +166,7 @@ const { id = 'quoteForm' } = Astro.props;
   .consent dl div { display: flex; gap: 10px; }
   .consent dt { width: 64px; flex: none; color: var(--soft); }
   .consent dd { margin: 0; }
+  .mailto-note { margin: 0; font-size: 14px; line-height: 1.7; color: var(--soft); padding: 12px 14px; border: 1px dashed var(--line-3); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .btn { grid-column: 1 / -1; justify-content: center; }
   .btn:disabled { opacity: .6; cursor: progress; }

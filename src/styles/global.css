@@ -32,7 +32,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 
 /* 레이아웃 */
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.sec { padding: var(--sec-pad) 0; }
+.sec { padding: var(--sec-pad) 0; background-color: var(--bg); }
 .alt { background: var(--bg2); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
 .split { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
 .split > * { flex: 1 1 460px; min-width: 0; }
@@ -102,9 +102,6 @@ td { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--soft); 
 /* [확인 필요] 표시 */
 .tbd { display: inline-block; padding: 2px 8px; font-size: 13px; border: 1px dashed var(--red-t); color: var(--red-t); }
 .light .tbd { border-color: var(--light-red); color: var(--light-red); }
-
-/* 첫 화면 아래 섹션은 화면에 가까워질 때 그림 (초기 렌더링 계산량 절감) */
-main > section:not(:first-child), .ftr { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* 반복 애니메이션: 별도 레이어에서 처리, 화면 밖이면 멈춤 */
 html:not(.ready) [data-anim] *, [data-anim].paused, [data-anim].paused * { animation-play-state: paused !important; }

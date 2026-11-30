@@ -11,7 +11,9 @@
     "pages:dev": "wrangler pages dev dist --port 8788",
     "pages:deploy": "npm run build && wrangler pages deploy dist",
     "predev": "node scripts/build-fonts.mjs",
-    "prebuild": "node scripts/build-fonts.mjs"
+    "prebuild": "node scripts/build-fonts.mjs",
+    "postbuild": "node scripts/apply-base.mjs",
+    "deploy:gh": "node scripts/deploy-gh-pages.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

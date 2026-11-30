@@ -2,8 +2,12 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// GitHub Pages 미리보기 빌드: BASE_PATH=/fineprofile-web 처럼 하위 경로를 지정
+const base = process.env.BASE_PATH || undefined;
+
 export default defineConfig({
   site: 'https://fineprofile.co.kr',
+  base,
   trailingSlash: 'ignore',
   integrations: [
     sitemap({

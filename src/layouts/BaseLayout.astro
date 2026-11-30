@@ -6,7 +6,7 @@ import fontsHref from '../styles/fonts.css?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
-import { site, cleanPath } from '../lib/site';
+import { site, cleanPath, isPreviewBuild } from '../lib/site';
 
 interface Props {
   /** 페이지 제목 (없으면 사이트 기본 제목) */
@@ -64,7 +64,7 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <meta name="description" content={description} />
     <meta name="keywords" content={site.seo.keywords} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isPreviewBuild) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0E0F11" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
