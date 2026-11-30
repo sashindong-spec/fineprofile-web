@@ -3,7 +3,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-html:has(.subnav) { scroll-padding-top: 136px; }
+html.has-subnav { scroll-padding-top: 136px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -102,6 +102,9 @@ td { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--soft); 
 /* [확인 필요] 표시 */
 .tbd { display: inline-block; padding: 2px 8px; font-size: 13px; border: 1px dashed var(--red-t); color: var(--red-t); }
 .light .tbd { border-color: var(--light-red); color: var(--light-red); }
+
+/* 첫 화면 아래 섹션은 화면에 가까워질 때 그림 (초기 렌더링 계산량 절감) */
+main > section:not(:first-child), .ftr { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* 반복 애니메이션: 별도 레이어에서 처리, 화면 밖이면 멈춤 */
 html:not(.ready) [data-anim] *, [data-anim].paused, [data-anim].paused * { animation-play-state: paused !important; }

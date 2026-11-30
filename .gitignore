@@ -6,3 +6,5 @@ dist/
 .wrangler/
 dist-noanim/
 dist-nofont/
+dist-*/
+src/styles/fonts.generated.css

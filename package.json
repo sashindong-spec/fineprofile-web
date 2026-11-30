@@ -9,7 +9,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "pages:dev": "wrangler pages dev dist --port 8788",
-    "pages:deploy": "npm run build && wrangler pages deploy dist"
+    "pages:deploy": "npm run build && wrangler pages deploy dist",
+    "predev": "node scripts/build-fonts.mjs",
+    "prebuild": "node scripts/build-fonts.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

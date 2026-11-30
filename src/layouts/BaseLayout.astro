@@ -17,6 +17,8 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** 페이지 안 목차(SubNav)가 있으면 true — 앵커 이동 시 목차 높이만큼 띄움 */
+  subnav?: boolean;
 }
 const {
   title,
@@ -25,6 +27,7 @@ const {
   ogImage = '/og-image.jpg',
   noindex = false,
   jsonLd,
+  subnav = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.brand}` : site.seo.title;
@@ -53,7 +56,7 @@ const org = {
 const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class={subnav ? 'has-subnav' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
