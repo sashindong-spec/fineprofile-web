@@ -1,0 +1,21 @@
+---
+import quality from '../../data/quality.json';
+---
+<ul class="iso">
+  {quality.certifications.map((c) => (
+    <li>
+      <span><b>{c.code}</b><small>{c.name}</small></span>
+      <span class="date"><span class="sr-only">유효기간 </span><time datetime={c.from.replaceAll('.', '-')}>{c.from}</time> ~ <time datetime={c.to.replaceAll('.', '-')}>{c.to}</time></span>
+    </li>
+  ))}
+</ul>
+<p class="note">인증기관 {quality.certBody} · 인증범위: {quality.scope} · {quality.extra.join(' · ')}</p>
+
+<style>
+  .iso { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1px solid var(--line); }
+  .iso li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .iso b { display: block; font-family: var(--font-en); font-size: 26px; font-weight: 600; }
+  .iso small { font-size: 14px; color: var(--muted); }
+  .date { font-size: 14px; color: var(--soft); }
+  .note { margin: 18px 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+</style>

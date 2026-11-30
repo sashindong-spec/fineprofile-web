@@ -1,0 +1,102 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Marquee from '../components/home/Marquee.astro';
+import AboutSummary from '../components/home/AboutSummary.astro';
+import Film from '../components/sections/Film.astro';
+import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import ProcessPhotos from '../components/sections/ProcessPhotos.astro';
+import Facilities from '../components/sections/Facilities.astro';
+import ProductRow from '../components/sections/ProductRow.astro';
+import OtherProducts from '../components/sections/OtherProducts.astro';
+import IsoList from '../components/sections/IsoList.astro';
+import QualityFlow from '../components/sections/QualityFlow.astro';
+import History from '../components/sections/History.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import ZoomImage from '../components/ZoomImage.astro';
+
+import process from '../data/process.json';
+import products from '../data/products.json';
+import quality from '../data/quality.json';
+import clients from '../data/clients.json';
+import { img } from '../lib/images';
+
+const br = (lines: string[]) => lines;
+---
+<BaseLayout quoteHref="#contact">
+  <Hero quoteHref="#contact" />
+  <Marquee />
+  <AboutSummary more />
+  <Film />
+
+  <section class="sec" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <p class="eyebrow">{process.eyebrow}</p>
+      <div class="head-row rv">
+        <h2 class="h2" id="process-title">{br(process.titleLines).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+        <p>{process.intro}</p>
+      </div>
+      <ProcessSteps />
+      <ProcessPhotos />
+      <Facilities />
+      <a class="more" href="/process">제조공정 · 설비 자세히 보기 →</a>
+    </div>
+  </section>
+
+  <section class="sec light" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <p class="eyebrow">{products.eyebrow}</p>
+      <div class="head-row rv">
+        <h2 class="h2" id="products-title">{products.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+        <p>{products.intro}</p>
+      </div>
+      <div class="prod-list">
+        {products.items.map((item) => <ProductRow item={item} link />)}
+      </div>
+      <OtherProducts />
+    </div>
+  </section>
+
+  <section class="sec" id="quality" aria-labelledby="quality-title">
+    <div class="wrap">
+      <div class="split">
+        <div class="rv">
+          <p class="eyebrow">{quality.eyebrow}</p>
+          <h2 class="h2" id="quality-title">{quality.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+          <IsoList />
+          <a class="more" href="/quality">품질 · 인증 자세히 보기 →</a>
+        </div>
+        <div class="rv">
+          <ZoomImage src={img(quality.certImage.file)} alt={quality.certImage.alt} class="cert" sizes="(max-width: 1000px) 100vw, 630px" widths={[600, 1030]} />
+        </div>
+      </div>
+      <QualityFlow />
+    </div>
+  </section>
+
+  <section class="sec alt" id="clients" aria-labelledby="clients-title">
+    <div class="wrap">
+      <p class="eyebrow">{clients.eyebrow}</p>
+      <h2 class="h2 rv" id="clients-title">{clients.title}</h2>
+      <div class="clients rv">
+        <Picture src={img(clients.logoImage)} alt={`주요 고객사: ${clients.names.join(', ')}`} formats={['avif', 'webp']} widths={[800, 1300, 1652]} sizes="(max-width: 1340px) 100vw, 1256px" loading="lazy" />
+      </div>
+      <History />
+      <a class="more" href="/clients">고객사 · 납품실적 자세히 보기 →</a>
+    </div>
+  </section>
+
+  <Philosophy />
+  <ContactSection />
+</BaseLayout>
+
+<style>
+  .prod-list { margin-top: 64px; display: flex; flex-direction: column; gap: 72px; }
+  .clients { margin-top: 48px; background: var(--bg); padding: 12px; }
+  .clients :global(img) { width: 100%; height: auto; }
+  :global(.card.cert) { background: transparent; }
+  :global(.card.cert img) { height: auto; object-fit: contain; }
+  :global(.card.cert:hover img) { transform: none; }
+</style>

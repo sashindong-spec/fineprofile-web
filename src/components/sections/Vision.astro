@@ -1,0 +1,16 @@
+---
+import about from '../../data/about.json';
+---
+<ul class="vision" aria-label="비전">
+  {about.vision.map((v) => (
+    <li><b>{v.no} {v.en}</b><span>{v.ko}</span></li>
+  ))}
+</ul>
+
+<style>
+  .vision { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); margin: 44px 0 0; border: 1px solid var(--line); }
+  .vision li { background: var(--bg); padding: 22px; }
+  .vision b { display: block; font-family: var(--font-en); font-size: 15px; letter-spacing: .12em; color: var(--red-t); font-weight: 600; }
+  .vision span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--soft); }
+  @media (max-width: 600px) { .vision { grid-template-columns: 1fr; } }
+</style>

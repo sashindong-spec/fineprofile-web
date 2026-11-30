@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+import about from '../../data/about.json';
+import { img } from '../../lib/images';
+import Vision from '../sections/Vision.astro';
+interface Props { more?: boolean; id?: string }
+const { more = false, id = 'about' } = Astro.props;
+const [wide, a, b] = about.images;
+---
+<section class="sec" id={id} aria-labelledby="about-title">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">{about.eyebrow}</p>
+      <h2 class="h2" id="about-title">{about.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+      {about.paragraphs.map((p, i) => <p class="lead" style={`margin-top:${i === 0 ? 32 : 16}px`}>{p}</p>)}
+      <Vision />
+      {more && <a class="more" href="/about">회사소개 자세히 보기 →</a>}
+    </div>
+    <div class="about-imgs rv">
+      <figure class="card wide">
+        <Picture src={img(wide.file)} alt={wide.alt} formats={['avif', 'webp']} widths={[640, 1000, 1600]} sizes="(max-width: 1000px) 100vw, 640px" loading="lazy" />
+        <span class="tag">{wide.tag}</span>
+      </figure>
+      {[a, b].map((p) => (
+        <figure class="card sq">
+          <Picture src={img(p.file)} alt={p.alt} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 1000px) 50vw, 320px" loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .about-imgs .wide { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .about-imgs .sq { aspect-ratio: 1 / 1; }
+  .about-imgs :global(picture) { height: 100%; }
+  .tag { position: absolute; left: 16px; bottom: 14px; font-size: 13px; background: rgba(14,15,17,.8); padding: 6px 10px; }
+</style>

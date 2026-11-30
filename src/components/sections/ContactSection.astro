@@ -1,0 +1,41 @@
+---
+/** 레드 견적 CTA 섹션. withForm=false면 버튼만(하위 페이지 하단용) */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import QuoteForm from '../QuoteForm.astro';
+import home from '../../data/home.json';
+import { img } from '../../lib/images';
+import { site, telHref, mailHref } from '../../lib/site';
+interface Props { withForm?: boolean }
+const { withForm = true } = Astro.props;
+const c = home.contact;
+---
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <Image src={img(c.bgImage)} alt="" class="contact-bg" widths={[700, 1100]} sizes="50vw" loading="lazy" />
+  <div class="wrap">
+    <div class="contact-l">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 id="contact-title">{c.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+      <p>{c.text}</p>
+      <div class="ctas">
+        {!withForm && <a href="/contact" class="btn btn-dark">견적 문의하기 <Icon name="arrow" /></a>}
+        <a href={telHref} class={`btn ${withForm ? 'btn-dark' : 'btn-ghost'}`}><Icon name="phone" />{site.tel}</a>
+        <a href={mailHref} class="btn btn-ghost">{site.email}</a>
+      </div>
+    </div>
+    {withForm && <QuoteForm />}
+  </div>
+</section>
+
+<style>
+  .contact { position: relative; overflow: hidden; background: var(--red); color: #fff; }
+  .contact :global(.contact-bg) { position: absolute; right: 0; top: 0; height: 100%; width: 50%; object-fit: cover; opacity: .2; mix-blend-mode: multiply; }
+  .wrap { position: relative; display: flex; flex-wrap: wrap; gap: 56px; padding-top: 120px; padding-bottom: 120px; }
+  .eyebrow { color: #fff; font-weight: 700; }
+  .contact-l { flex: 1 1 420px; min-width: 0; }
+  h2 { margin: 0; font-size: clamp(32px, 4vw, 56px); line-height: 1.22; font-weight: 900; letter-spacing: -.02em; }
+  .contact-l > p:not(.eyebrow) { margin: 24px 0 0; max-width: 520px; font-size: 18px; line-height: 1.75; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .contact :global(:focus-visible) { outline-color: #fff; }
+  @media (max-width: 600px) { .wrap { padding-top: 96px; padding-bottom: 96px; } .ctas .btn { font-size: 16px; padding: 0 22px; } }
+</style>

@@ -1,0 +1,36 @@
+{
+  "companyName": "화인",
+  "companyNameEn": "HWAIN",
+  "brand": "화인프로파일",
+  "brandEn": "Fine Profile",
+  "ceo": "이현숙",
+  "founded": 2015,
+  "business": "알루미늄 프로파일 기반 장비 프레임 · 설비 구조물 주문제작 (도면 기반 다품종 소량)",
+  "industries": ["반도체", "디스플레이(LCD · LED)", "2차전지", "자동화 라인", "스마트팜"],
+  "tel": "031-366-1136",
+  "email": "fine@fineprofile.co.kr",
+  "domain": "fineprofile.co.kr",
+  "url": "https://fineprofile.co.kr",
+  "bizNumber": "[사업자번호 입력]",
+  "factories": [
+    {
+      "id": "plant1",
+      "name": "1공장",
+      "address": "경기도 화성시 향남읍 서봉로 395-104",
+      "addressLines": ["경기도 화성시 향남읍", "서봉로 395-104"],
+      "directions": ""
+    },
+    {
+      "id": "plant2",
+      "name": "2공장",
+      "address": "경기도 화성시 향남읍 한두골안길 47",
+      "addressLines": ["경기도 화성시 향남읍", "한두골안길 47"],
+      "directions": "동오사거리에서 양감 방향 → 화신지관 앞 좌회전"
+    }
+  ],
+  "seo": {
+    "title": "화인프로파일 | 알루미늄 프로파일 장비 프레임 · 클린부스 제작",
+    "description": "반도체·디스플레이·2차전지 장비 프레임, 클린부스, 작업대·컨베이어 제작. 도면 검토부터 절단·가공·조립·현장 설치까지 원스톱. 경기도 화성 자가공장 2곳, ISO 9001·14001·45001 인증.",
+    "keywords": "알루미늄 프로파일, 장비 프레임, 반도체 장비 프레임, 클린부스, 작업대, 컨베이어, 프로파일 가공, 화성, 화인프로파일"
+  }
+}

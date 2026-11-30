@@ -1,0 +1,7 @@
+[
+  { "label": "회사소개", "href": "/about" },
+  { "label": "제조공정", "href": "/process" },
+  { "label": "제품", "href": "/products" },
+  { "label": "품질·인증", "href": "/quality" },
+  { "label": "고객사", "href": "/clients" }
+]

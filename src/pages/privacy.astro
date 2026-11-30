@@ -1,0 +1,93 @@
+---
+/**
+ * 개인정보처리방침 초안 — [법률 검토 필요]
+ * 시행일, 보호책임자, 보유기간은 src/data/privacy.json에서 수정합니다.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import privacy from '../data/privacy.json';
+import { site, telHref, mailHref } from '../lib/site';
+const corp = `${site.companyName}(${site.companyNameEn}, 이하 '회사')`;
+const tbd = (s: string) => s.includes('[확인 필요');
+---
+<BaseLayout title="개인정보처리방침" description="화인(HWAIN) 홈페이지 개인정보처리방침">
+  <PageHero eyebrow="PRIVACY POLICY" title="개인정보처리방침" crumbs={[{ label: '개인정보처리방침' }]} />
+
+  <section class="sec">
+    <div class="wrap doc">
+      <p class="draft"><strong>[법률 검토 필요]</strong> 이 문서는 초안입니다. 게시 전에 법률 전문가 검토를 받고, [확인 필요] 항목을 채워 주세요.</p>
+
+      <p>{corp}는 「개인정보 보호법」에 따라 정보주체의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
+
+      <h2>1. 처리 목적</h2>
+      <p>회사는 홈페이지 견적 문의를 통해 받은 개인정보를 다음 목적으로만 처리합니다: {privacy.purpose}.</p>
+
+      <h2>2. 처리 항목</h2>
+      <ul>
+        <li>필수: {privacy.items.required.join(', ')}</li>
+        <li>선택: {privacy.items.optional.join(', ')}</li>
+        <li>첨부 파일(도면 등)에 개인정보가 포함되지 않도록 유의해 주세요.</li>
+      </ul>
+
+      <h2>3. 보유 및 이용 기간</h2>
+      <p>{tbd(privacy.retention) ? <span class="tbd">{privacy.retention}</span> : privacy.retention}. 기간이 지나거나 목적을 달성하면 지체 없이 파기합니다. 다른 법령에 따라 보존해야 하는 경우에는 그 기간 동안 보관합니다.</p>
+
+      <h2>4. 제3자 제공</h2>
+      <p>회사는 정보주체의 동의, 법률의 특별한 규정 등 「개인정보 보호법」에서 허용하는 경우 외에는 개인정보를 제3자에게 제공하지 않습니다.</p>
+
+      <h2>5. 처리 위탁 및 국외 이전</h2>
+      <p>회사는 홈페이지 운영과 문의 메일 발송을 위해 다음과 같이 업무를 위탁하며, 이 과정에서 개인정보가 국외 서버에 저장 · 처리될 수 있습니다.</p>
+      <div class="tbl">
+        <table>
+          <caption class="sr-only">처리 위탁 및 국외 이전 현황</caption>
+          <thead><tr><th scope="col">수탁자</th><th scope="col">국가</th><th scope="col">위탁 업무</th></tr></thead>
+          <tbody>{privacy.processors.map((p) => <tr><td>{p.name}</td><td>{p.country}</td><td>{p.task}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="small">이전 항목: 견적 문의 양식에 입력한 정보와 첨부 파일 · 이전 시기: 양식 제출 시 · 이전 방법: 네트워크를 통한 전송 · 보유기간: 위 3항과 같음 <span class="tbd">[법률 검토 필요]</span></p>
+
+      <h2>6. 파기 절차 및 방법</h2>
+      <p>보유기간이 지난 개인정보는 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 삭제하고, 출력물은 분쇄하거나 소각합니다.</p>
+
+      <h2>7. 정보주체의 권리와 행사 방법</h2>
+      <p>정보주체는 언제든지 개인정보 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다. 아래 연락처로 요청하시면 지체 없이 조치합니다.</p>
+
+      <h2>8. 안전성 확보 조치</h2>
+      <p>회사는 개인정보 접근 권한 제한, 전송 구간 암호화(HTTPS), 문의 메일 계정 접근 관리 등 필요한 조치를 하고 있습니다.</p>
+
+      <h2>9. 자동 수집 장치</h2>
+      <p>회사 홈페이지는 방문자를 추적하는 쿠키를 사용하지 않습니다. 다만 스팸 방지를 위해 Cloudflare Turnstile이 문의 양식에서 브라우저 정보를 확인할 수 있습니다. <span class="tbd">[확인 필요]</span></p>
+
+      <h2>10. 개인정보 보호책임자</h2>
+      <ul>
+        <li>성명: <span class="tbd">{privacy.officer.name}</span> · 직책: <span class="tbd">{privacy.officer.position}</span></li>
+        <li>전화: <a href={telHref}>{site.tel}</a> · 이메일: <a href={mailHref}>{site.email}</a></li>
+      </ul>
+
+      <h2>11. 권익침해 구제 방법</h2>
+      <ul>
+        <li>개인정보분쟁조정위원회: (국번없이) 1833-6972 (www.kopico.go.kr)</li>
+        <li>개인정보침해신고센터: (국번없이) 118 (privacy.kisa.or.kr)</li>
+        <li>대검찰청: (국번없이) 1301 (www.spo.go.kr)</li>
+        <li>경찰청: (국번없이) 182 (ecrm.police.go.kr)</li>
+      </ul>
+
+      <h2>12. 시행일</h2>
+      <p>이 개인정보처리방침은 {tbd(privacy.effectiveDate) ? <span class="tbd">{privacy.effectiveDate}</span> : privacy.effectiveDate}부터 적용됩니다.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .doc { max-width: 860px; }
+  .draft { padding: 16px 20px; border: 1px dashed var(--red-t); color: var(--soft); font-size: 15px; line-height: 1.7; margin: 0 0 40px; }
+  .draft strong { color: var(--red-t); }
+  h2 { margin: 48px 0 14px; font-size: 20px; font-weight: 700; }
+  p, li { font-size: 15px; line-height: 1.85; color: var(--soft); }
+  ul { padding-left: 20px; }
+  a { color: var(--red-t); }
+  .small { font-size: 14px; color: var(--muted); }
+  .tbl { overflow-x: auto; margin: 16px 0; }
+  table { font-size: 14px; }
+  th, td { padding: 12px 12px 12px 0; }
+</style>

@@ -1,0 +1,32 @@
+---
+import process from '../../data/process.json';
+const f = process.facilitiesIntro;
+interface Props { headingLevel?: 'h2' | 'h3'; flush?: boolean }
+const { headingLevel = 'h3', flush = false } = Astro.props;
+const H = headingLevel;
+---
+<div class:list={["fac rv", { flush }]}>
+  <div>
+    <p class="eyebrow">{f.eyebrow}</p>
+    <H class="h3">{f.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</H>
+    <p class="lead">{f.text}</p>
+  </div>
+  <div class="tbl">
+    <table class="num-table">
+      <caption class="sr-only">생산설비 보유 현황</caption>
+      <thead><tr><th scope="col">설비명</th><th scope="col">수량(대)</th></tr></thead>
+      <tbody>
+        {process.facilities.map((r) => <tr><td>{r.name}</td><td>{r.count}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .fac { display: flex; flex-wrap: wrap; gap: 56px; margin-top: 96px; align-items: flex-start; }
+  .fac.flush { margin-top: 0; }
+  .fac > div:first-child { flex: 1 1 320px; }
+  .tbl { flex: 2 1 520px; min-width: 0; overflow-x: auto; }
+  .eyebrow { margin-bottom: 14px; }
+  .lead { margin-top: 20px; font-size: 16px; color: var(--muted); }
+</style>

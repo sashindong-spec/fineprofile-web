@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import KakaoMap from '../components/KakaoMap.astro';
+import { site, telHref, mailHref } from '../lib/site';
+---
+<BaseLayout title="견적문의 · 오시는 길" description="도면(DWG · DXF · STEP · PDF)을 첨부해 견적을 문의하세요. 전화 031-366-1136, 이메일 fine@fineprofile.co.kr. 경기도 화성시 향남읍 1공장 · 2공장." quoteHref="#quote">
+  <PageHero
+    eyebrow="REQUEST A QUOTE"
+    title="견적문의 · 오시는 길"
+    desc="CAD 도면(DWG · STEP · PDF)이나 사양을 보내주시면 구조 검토와 함께 견적을 회신드립니다."
+    image="frame-glass.jpg"
+    crumbs={[{ label: '견적문의 · 오시는 길' }]}
+  />
+
+  <section class="sec" aria-label="견적 문의">
+    <div class="wrap q">
+      <div class="side">
+        <p class="eyebrow">CONTACT</p>
+        <h2 class="h2">도면 한 장이면<br />충분합니다</h2>
+        <ul class="direct">
+          <li><span>전화</span><a href={telHref}><Icon name="phone" />{site.tel}</a></li>
+          <li><span>이메일</span><a href={mailHref}>{site.email}</a></li>
+        </ul>
+        <p class="tip">도면 파일이 20MB를 넘으면 이메일로 보내주세요.</p>
+      </div>
+      <div class="formbox"><QuoteForm id="quote" /></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="location" aria-labelledby="loc-title">
+    <div class="wrap">
+      <p class="eyebrow">LOCATION</p>
+      <h2 class="h2" id="loc-title">오시는 길</h2>
+      <div class="plants">
+        {site.factories.map((f) => (
+          <article class="plant">
+            <h3>{f.name}</h3>
+            <p class="addr">{f.address}</p>
+            {f.directions && <p class="dir">{f.directions}</p>}
+            <KakaoMap name={f.name} address={f.address} />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .q { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .side { flex: 1 1 340px; min-width: 0; }
+  .formbox { flex: 1.4 1 520px; min-width: 0; display: flex; border: 1px solid var(--line); }
+  .direct { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .direct li { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .direct span { width: 56px; font-size: 14px; color: var(--muted); }
+  .direct a { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; text-decoration: none; }
+  .direct a:hover { color: var(--red-t); }
+  .tip { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+  .plants { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .plant { background: var(--bg); border: 1px solid var(--line); padding: 28px; }
+  .plant h3 { margin: 0; font-family: var(--font-en); font-size: 15px; letter-spacing: .2em; color: var(--red-t); }
+  .addr { margin: 10px 0 0; font-size: 18px; font-weight: 700; }
+  .dir { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+  @media (max-width: 800px) { .plants { grid-template-columns: 1fr; } .plant { padding: 20px; } }
+</style>

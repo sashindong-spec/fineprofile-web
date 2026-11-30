@@ -1,0 +1,32 @@
+---
+/** 404, 문의 접수 완료/실패처럼 짧은 안내 페이지 */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, telHref, mailHref } from '../lib/site';
+interface Props { title: string; eyebrow: string; heading: string; text: string; showContact?: boolean }
+const { title, eyebrow, heading, text, showContact = false } = Astro.props;
+---
+<BaseLayout title={title} noindex>
+  <section class="status">
+    <div class="wrap">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{heading}</h1>
+      <p class="text">{text}</p>
+      {showContact && (
+        <p class="text">전화 <a href={telHref}>{site.tel}</a> · 이메일 <a href={mailHref}>{site.email}</a></p>
+      )}
+      <div class="ctas">
+        <a class="btn btn-red" href="/">홈으로</a>
+        <a class="btn btn-ghost" href="/products">제품 보기</a>
+        <a class="btn btn-ghost" href="/contact">견적 문의</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .status { min-height: 80vh; display: flex; align-items: center; padding: calc(var(--header-h) + 80px) 0 100px; border-bottom: 1px solid var(--line-2); }
+  h1 { margin: 0; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.2; font-weight: 900; letter-spacing: -.02em; }
+  .text { margin: 20px 0 0; max-width: 560px; font-size: 17px; line-height: 1.8; color: var(--lead); }
+  .text a { color: var(--red-t); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+</style>

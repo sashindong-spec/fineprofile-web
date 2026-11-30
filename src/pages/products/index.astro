@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductRow from '../../components/sections/ProductRow.astro';
+import OtherProducts from '../../components/sections/OtherProducts.astro';
+import ContactSection from '../../components/sections/ContactSection.astro';
+import products from '../../data/products.json';
+---
+<BaseLayout title="제품" description="반도체·디스플레이·2차전지 장비 프레임, 클린부스·장비 커버, 작업대·컨베이어·대차. 고객 도면 그대로 다품종 소량 주문제작합니다.">
+  <PageHero
+    eyebrow={products.eyebrow}
+    title="제품"
+    desc={products.intro}
+    image="frame-robot.jpg"
+    crumbs={[{ label: '제품' }]}
+  />
+
+  <section class="sec light" aria-labelledby="list-title">
+    <div class="wrap">
+      <div class="head-row rv">
+        <h2 class="h2" id="list-title">{products.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+        <p>품목을 누르면 사진과 상세 내용을 볼 수 있습니다.</p>
+      </div>
+      <div class="prod-list">
+        {products.items.map((item) => <ProductRow item={item} link />)}
+      </div>
+      <OtherProducts />
+    </div>
+  </section>
+
+  <ContactSection withForm={false} />
+</BaseLayout>
+
+<style>
+  .prod-list { margin-top: 64px; display: flex; flex-direction: column; gap: 72px; }
+</style>

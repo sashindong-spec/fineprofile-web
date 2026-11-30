@@ -1,0 +1,7 @@
+# 로컬 테스트용 (.dev.vars 로 복사해서 사용, 이 파일은 깃에 올리지 않음)
+# MAIL_DRY_RUN=1 이면 메일을 실제로 보내지 않고 성공 처리합니다.
+MAIL_DRY_RUN=1
+RESEND_API_KEY=
+MAIL_FROM=화인프로파일 홈페이지 <noreply@fineprofile.co.kr>
+MAIL_TO=fine@fineprofile.co.kr
+TURNSTILE_SECRET_KEY=

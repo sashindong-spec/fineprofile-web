@@ -1,0 +1,28 @@
+---
+import { getImage } from 'astro:assets';
+import home from '../../data/home.json';
+import { img } from '../../lib/images';
+const { film } = home;
+const poster = await getImage({ src: img(film.poster), format: 'webp', width: 1280 });
+---
+<section class="sec alt film-sec" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div>
+        <p class="eyebrow">{film.eyebrow}</p>
+        <h2 class="h2" id="film-title">{film.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+      </div>
+      <p>{film.caption}</p>
+    </div>
+    <div class="film rv">
+      <video src={film.src} poster={poster.src} controls playsinline preload="none" aria-label="화인프로파일 홍보영상" width="1280" height="720"></video>
+    </div>
+  </div>
+</section>
+
+<style>
+  .film-sec { padding: 120px 0; }
+  .film { position: relative; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 40px 80px rgba(0,0,0,.5); margin-top: 40px; }
+  .film video { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 600px) { .film-sec { padding: 96px 0; } }
+</style>

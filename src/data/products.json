@@ -1,0 +1,53 @@
+{
+  "eyebrow": "PRODUCTS",
+  "titleLines": ["고객 도면 그대로,", "장비의 뼈대를 만듭니다"],
+  "intro": "다품종 소량 주문제작. 하중과 진동을 고려한 구조 설계로 장비의 정밀도를 지킵니다. 사진을 누르면 크게 볼 수 있습니다.",
+  "items": [
+    {
+      "slug": "equipment-frame",
+      "no": "01",
+      "name": "장비 프레임",
+      "summary": "반도체 · LCD · LED · 2차전지 장비의 베이스 프레임. 커버 일체형, 공정용 지그 프레임, 다단 구조까지 도면대로 제작합니다.",
+      "features": ["아크릴 · 판넬 마감", "도어 · 캐스터 · 레벨러 옵션"],
+      "layout": "three",
+      "images": [
+        { "file": "frm0.jpg", "alt": "판넬 마감 장비 프레임" },
+        { "file": "frm1.jpg", "alt": "아크릴 커버 일체형 장비 프레임" },
+        { "file": "frm2.jpg", "alt": "공정용 다단 지그 프레임" }
+      ]
+    },
+    {
+      "slug": "clean-booth",
+      "no": "02",
+      "name": "클린부스 · 장비 커버",
+      "summary": "청정 공정용 판넬 부스와 설비 보호 · 작업자 안전을 위한 펜스와 커버.",
+      "features": ["클린부스 · 안전 펜스", "아크릴 · 판넬 마감 커버"],
+      "layout": "three",
+      "images": [
+        { "file": "booth0.jpg", "alt": "판넬형 클린부스" },
+        { "file": "booth1.jpg", "alt": "장비 커버 프레임" },
+        { "file": "booth2.jpg", "alt": "아크릴 장비 커버" }
+      ]
+    },
+    {
+      "slug": "workbench-conveyor",
+      "no": "03",
+      "name": "작업대 · 컨베이어 · 대차",
+      "summary": "현장 동선에 맞춰 설계하고 라인 단위로 구축합니다.",
+      "features": ["작업대 (ESD 매트 · 선반 · 조명)", "벨트 · 롤러 컨베이어", "적재 · 이송 대차, 패널 보관 랙"],
+      "layout": "four",
+      "images": [
+        { "file": "line0.jpg", "alt": "라인 작업대" },
+        { "file": "line1.jpg", "alt": "벨트 컨베이어" },
+        { "file": "line2.jpg", "alt": "다단 적재 대차" },
+        { "file": "line3.jpg", "alt": "패널 보관 랙" }
+      ]
+    }
+  ],
+  "others": [
+    "알루미늄 프로파일 · 악세서리",
+    "덕트 · 앵글 · 배관",
+    "스마트팜(수경재배) 프레임",
+    "백년관 · 퀵커플링 파이프 시스템 (대리점)"
+  ]
+}

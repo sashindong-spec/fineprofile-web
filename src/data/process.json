@@ -1,0 +1,33 @@
+{
+  "eyebrow": "ONE-STOP PROCESS",
+  "titleLines": ["도면 한 장에서 현장 설치까지,", "전 공정을 직접 책임집니다"],
+  "intro": "공정을 쪼개 외주로 넘기지 않습니다. 한 회사가 끝까지 책임지기 때문에 커뮤니케이션 비용과 납기 리스크가 줄어듭니다.",
+  "steps": [
+    { "no": "01", "name": "설계", "desc": "도면 · 사양 검토, 구조 설계, 견적" },
+    { "no": "02", "name": "절단", "desc": "프로파일 정밀 절단" },
+    { "no": "03", "name": "가공", "desc": "MCT · 밀링 · 탭핑 가공" },
+    { "no": "04", "name": "조립", "desc": "숙련 인력 정밀 조립" },
+    { "no": "05", "name": "검사", "desc": "공정 · 출하 검사, 성적서 발행" },
+    { "no": "06", "name": "설치", "desc": "고객 현장 설치 및 사후 대응" }
+  ],
+  "photos": [
+    { "file": "p-cut1.jpg", "alt": "프로파일 절단기", "caption": "절단 · 프로파일 절단기" },
+    { "file": "p-cut2.jpg", "alt": "MCT 가공 설비", "caption": "가공 · MCT 4000×550" },
+    { "file": "p-assy.jpg", "alt": "조립 및 라인 구축 현장", "caption": "조립 · 라인 구축" },
+    { "file": "p-install.jpg", "alt": "고객 현장 설치", "caption": "설치 · 고객 현장" }
+  ],
+  "facilitiesIntro": {
+    "eyebrow": "FACILITIES",
+    "titleLines": ["절단부터 조립까지", "설비를 내재화했습니다"],
+    "text": "MCT 3대를 포함한 자체 가공 설비로 장척 프로파일(4,000mm급 가공 베드)까지 사내에서 처리합니다."
+  },
+  "facilities": [
+    { "name": "MCT 6.5호", "count": 2 },
+    { "name": "MCT (4000×550)", "count": 1 },
+    { "name": "프로파일 절단기", "count": 1 },
+    { "name": "프로파일 가공기", "count": 1 },
+    { "name": "밀링 & 드릴", "count": 1 },
+    { "name": "에어탭핑기", "count": 1 },
+    { "name": "탁상드릴", "count": 5 }
+  ]
+}

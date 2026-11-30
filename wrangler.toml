@@ -1,0 +1,4 @@
+# Cloudflare Pages 설정 (빌드 결과 폴더와 Functions 런타임 날짜)
+name = "fineprofile"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"

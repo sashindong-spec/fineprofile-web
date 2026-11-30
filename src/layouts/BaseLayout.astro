@@ -1,0 +1,166 @@
+---
+import '../styles/global.css';
+// 웹폰트 CSS는 따로 만들어 비동기로 불러옵니다 (첫 화면 렌더링을 막지 않음)
+import fontsHref from '../styles/fonts.css?url';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { site, cleanPath } from '../lib/site';
+
+interface Props {
+  /** 페이지 제목 (없으면 사이트 기본 제목) */
+  title?: string;
+  description?: string;
+  /** 견적 문의 버튼이 갈 주소. 홈은 같은 페이지의 #contact */
+  quoteHref?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const {
+  title,
+  description = site.seo.description,
+  quoteHref = '/contact',
+  ogImage = '/og-image.jpg',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.brand}` : site.seo.title;
+const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site ?? site.url).href;
+const ogUrl = new URL(ogImage, Astro.site ?? site.url).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: `${site.companyName}(${site.companyNameEn})`,
+  alternateName: [site.brand, site.brandEn],
+  url: site.url,
+  logo: new URL('/favicon.png', site.url).href,
+  email: site.email,
+  telephone: site.tel,
+  foundingDate: String(site.founded),
+  address: site.factories.map((f) => ({
+    '@type': 'PostalAddress',
+    streetAddress: f.address.replace('경기도 화성시 ', ''),
+    addressLocality: '화성시',
+    addressRegion: '경기도',
+    addressCountry: 'KR',
+    name: f.name,
+  })),
+};
+const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={site.seo.keywords} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0E0F11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href={fontsHref} as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문 바로가기</a>
+    <Header quoteHref={quoteHref} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <a href={quoteHref} class="btn btn-red fab">견적 문의</a>
+    <Lightbox />
+
+    <script>
+      // 헤더 배경
+      const hdr = document.getElementById('hdr')!;
+      const onScroll = () => hdr.classList.toggle('solid', window.scrollY > 40);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      requestAnimationFrame(onScroll);
+
+      // 페이지와 웹폰트를 다 불러온 뒤에 반복 애니메이션 시작 (로딩 중 버벅임 방지)
+      const start = () => document.documentElement.classList.add('ready');
+      const whenLoaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
+      whenLoaded.then(() => document.fonts.ready).then(() => setTimeout(start, 300));
+
+      // 모바일 메뉴
+      const btn = document.getElementById('menuBtn')!;
+      const nav = document.getElementById('nav')!;
+      const setMenu = (open: boolean) => {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        if (open) hdr.classList.add('solid'); else onScroll();
+      };
+      btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+      nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
+      });
+
+      // 스크롤 시 서서히 나타남
+      const rv = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => {
+          es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        rv.forEach((el) => io.observe(el));
+      } else {
+        rv.forEach((el) => el.classList.add('in'));
+      }
+
+      // 견적 섹션이 보이면 하단 고정 버튼 숨김 (양식 가림 방지)
+      const fab = document.querySelector<HTMLElement>('.fab');
+      const contact = document.getElementById('contact') ?? document.getElementById('quote');
+      if (fab && contact && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => fab.classList.toggle('hide', e.isIntersecting)).observe(contact);
+      }
+
+      // 화면 밖의 반복 애니메이션은 멈춤 (배터리·성능)
+      if ('IntersectionObserver' in window) {
+        const anim = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting)));
+        document.querySelectorAll('[data-anim]').forEach((el) => anim.observe(el));
+      }
+
+      // 사진 크게 보기
+      const lb = document.getElementById('lb') as HTMLDialogElement;
+      const lbImg = document.getElementById('lbImg') as HTMLImageElement;
+      const lbCap = document.getElementById('lbCap')!;
+      document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((el) => {
+        el.addEventListener('click', () => {
+          lbImg.src = el.dataset.full ?? '';
+          lbImg.alt = el.dataset.alt ?? '';
+          lbCap.textContent = el.dataset.alt ?? '';
+          lb.showModal();
+        });
+      });
+      document.getElementById('lbClose')!.addEventListener('click', () => lb.close());
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    </script>
+
+    <style>
+      .fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: none; min-height: 52px; padding: 0 22px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+      @media (max-width: 900px) { .fab { display: inline-flex; } }
+      .fab { transition: opacity .25s, transform .25s; }
+      .fab.hide { opacity: 0; transform: translateY(20px); pointer-events: none; }
+    </style>
+  </body>
+</html>

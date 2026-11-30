@@ -1,0 +1,22 @@
+---
+/**
+ * 누르면 크게 보이는 사진 카드.
+ * 목록용 작은 사진(srcset)과 확대용 큰 사진을 각각 만들어 줍니다.
+ */
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class?: string;
+  sizes?: string;
+  widths?: number[];
+}
+const { src, alt, class: cls = '', sizes = '(max-width: 600px) 50vw, 25vw', widths } = Astro.props;
+const full = await getImage({ src, format: 'webp', width: Math.min(src.width, 1600) });
+const w = widths ?? [Math.round(src.width / 2), src.width].filter((v, i, a) => a.indexOf(v) === i);
+---
+<button type="button" class={`card zoom ${cls}`} data-zoom data-full={full.src} data-alt={alt} aria-label={`${alt} 크게 보기`}>
+  <Picture src={src} alt={alt} formats={['avif', 'webp']} widths={w} sizes={sizes} loading="lazy" decoding="async" />
+</button>

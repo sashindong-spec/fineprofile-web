@@ -1,0 +1,17 @@
+---
+import home from '../../data/home.json';
+const items = home.industries;
+---
+<div class="marquee" data-anim>
+  <p class="sr-only">고객 산업: {items.join(', ')}</p>
+  <div class="marquee-track" aria-hidden="true">
+    {[0, 1].map(() => items.map((t) => <><span>{t}</span><em>/</em></>))}
+  </div>
+</div>
+
+<style>
+  .marquee { border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); background: var(--bg2); overflow: hidden; padding: 22px 0; }
+  .marquee-track { display: flex; gap: 56px; width: max-content; font-family: var(--font-en); font-size: 24px; font-weight: 600; letter-spacing: .06em; color: #7D838A; white-space: nowrap; animation: scroll 40s linear infinite; will-change: transform; }
+  .marquee-track em { font-style: normal; color: var(--red); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+</style>

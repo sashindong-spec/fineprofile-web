@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/images';
+import { site, naverMapUrl, kakaoMapUrl, telHref, mailHref } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <Image src={img('logo.png')} alt="Fine Profile 화인프로파일" width={154} height={36} densities={[1, 2]} class="flogo" />
+        <p class="tag">첨단 산업의 기초,<br />화인프로파일이 함께합니다.</p>
+      </div>
+      {site.factories.map((f) => (
+        <div>
+          <h2 class="fh">{f.name}</h2>
+          <p>{f.addressLines[0]}<br />{f.addressLines[1]}</p>
+          <div class="maplinks">
+            <a href={naverMapUrl(f.address)} target="_blank" rel="noopener">네이버지도<span class="sr-only"> ({f.name}, 새 창)</span></a>
+            <a href={kakaoMapUrl(f.address)} target="_blank" rel="noopener">카카오맵<span class="sr-only"> ({f.name}, 새 창)</span></a>
+          </div>
+          {f.directions && <p class="dir">{f.directions}</p>}
+        </div>
+      ))}
+      <div>
+        <h2 class="fh">CONTACT</h2>
+        <p>TEL <a href={telHref}>{site.tel}</a><br />MAIL <a href={mailHref}>{site.email}</a><br />WEB {site.domain}</p>
+        <p class="links"><a href="/contact">견적 문의</a> · <a href="/privacy">개인정보처리방침</a></p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>{site.companyName}({site.companyNameEn}) · 대표 {site.ceo} · 사업자등록번호 {site.bizNumber}</span>
+      <span>© {year} {site.companyNameEn} · {site.brandEn.toUpperCase()}. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--bg-deep); border-top: 1px solid #1E2124; padding: 72px 0 40px; }
+  .foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  @media (max-width: 900px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .foot { grid-template-columns: 1fr; } }
+  .foot :global(.flogo) { height: 36px; width: auto; }
+  .fh { margin: 0 0 12px; font-family: var(--font-en); font-size: 14px; letter-spacing: .2em; font-weight: 600; color: var(--red-t); }
+  .foot p { margin: 0 0 16px; font-size: 15px; line-height: 1.8; color: var(--soft); }
+  .foot .tag { margin-top: 20px; color: var(--muted); font-size: 14px; }
+  .foot .dir { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .foot .links { font-size: 14px; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--red-t); }
+  .maplinks { display: flex; gap: 8px; flex-wrap: wrap; }
+  .maplinks a { font-size: 13px; padding: 6px 10px; border: 1px solid var(--line-3); }
+  .copy { margin-top: 56px; padding-top: 24px; border-top: 1px solid #1E2124; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8A9097; }
+</style>

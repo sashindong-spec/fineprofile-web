@@ -1,0 +1,45 @@
+/* =========================================================
+   디자인 토큰 — 프로토타입(prototype/index.html) 값 그대로
+   색을 바꾸려면 이 파일의 값만 수정하면 사이트 전체에 반영됩니다.
+   ========================================================= */
+:root {
+  /* 다크 테마 */
+  --bg: #0E0F11;        /* 배경 */
+  --bg2: #121316;       /* 보조 배경 */
+  --bg-deep: #0A0B0C;   /* 푸터 배경 */
+  --panel: #16181B;     /* 패널 */
+  --card: #1B1D20;      /* 이미지 카드 바탕 */
+  --input: #17191C;     /* 입력칸 */
+  --line: #2A2D31;      /* 선 */
+  --line-2: #23262A;    /* 섹션 경계선 */
+  --line-3: #3A3E44;    /* 입력칸·칩 테두리 */
+  --text: #F2F2F0;      /* 본문 */
+  --muted: #A9ADB3;     /* 보조 글자 */
+  --soft: #D7D9DC;      /* 밝은 보조 글자 */
+  --lead: #BFC3C8;      /* 리드 문단 */
+  --dim: #6B7076;       /* 장식용(화살표·점) */
+  --red: #E2231A;       /* 포인트 레드 */
+  --red-t: #FF6A60;     /* 어두운 배경 위 작은 레드 글자 */
+  --red-num: #FF4A3F;   /* 숫자 강조 */
+
+  /* 제품 섹션(밝은 배경) */
+  --light-bg: #EEEEEB;
+  --light-text: #141518;
+  --light-muted: #4A4E54;
+  --light-red: #C11A12;
+
+  /* 폰트 */
+  --font-ko: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-en: 'Barlow Condensed', 'Noto Sans KR', sans-serif;
+
+  /* 레이아웃 */
+  --max: 1320px;
+  --gutter: 32px;
+  --header-h: 72px;
+  --sec-pad: 140px;
+  --radius: 2px;
+}
+
+@media (max-width: 600px) {
+  :root { --gutter: 20px; --sec-pad: 96px; }
+}

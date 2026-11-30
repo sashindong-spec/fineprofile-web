@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SubNav from '../components/SubNav.astro';
+import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import ProcessPhotos from '../components/sections/ProcessPhotos.astro';
+import Facilities from '../components/sections/Facilities.astro';
+import QualityFlow from '../components/sections/QualityFlow.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import process from '../data/process.json';
+---
+<BaseLayout title="제조공정 · 설비" description="설계 · 절단 · 가공 · 조립 · 검사 · 설치까지 6단계 전 공정을 직접 수행합니다. MCT 3대를 포함한 자체 생산설비 현황을 확인하세요.">
+  <PageHero
+    eyebrow={process.eyebrow}
+    title="제조공정 · 설비"
+    desc={process.intro}
+    image="p-assy.jpg"
+    crumbs={[{ label: '제조공정 · 설비' }]}
+  />
+  <SubNav items={[
+    { id: 'steps', label: '6단계 공정' },
+    { id: 'site', label: '현장 사진' },
+    { id: 'facilities', label: '생산설비' },
+    { id: 'flow', label: '품질관리 흐름' },
+  ]} />
+
+  <section class="sec" id="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="head-row rv">
+        <h2 class="h2" id="steps-title">{process.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+        <p>{process.intro}</p>
+      </div>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section class="sec alt" id="site" aria-labelledby="site-title">
+    <div class="wrap">
+      <p class="eyebrow">ON SITE</p>
+      <h2 class="h2 rv" id="site-title">공정 현장</h2>
+      <div class="gap"><ProcessPhotos /></div>
+    </div>
+  </section>
+
+  <section class="sec" id="facilities" aria-label="생산설비">
+    <div class="wrap"><Facilities headingLevel="h2" flush /></div>
+  </section>
+
+  <section class="sec alt" id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="flow-title">품질관리 흐름</h2>
+      <QualityFlow flush />
+      <a class="more" href="/quality">품질 · 인증 보기 →</a>
+    </div>
+  </section>
+
+  <ContactSection withForm={false} />
+</BaseLayout>
+
+<style>
+  .gap { margin-top: 44px; }
+</style>

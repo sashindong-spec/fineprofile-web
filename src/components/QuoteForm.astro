@@ -1,0 +1,157 @@
+---
+/**
+ * 견적 문의 양식. /api/quote (Cloudflare Pages Function)로 전송합니다.
+ * 실패하면 전화·이메일 안내가 표시됩니다. 동의 문구는 src/data/privacy.json에서 가져옵니다.
+ */
+import products from '../data/products.json';
+import privacy from '../data/privacy.json';
+import { site, telHref } from '../lib/site';
+const items = [...products.items.map((p) => p.name), '프로파일 · 악세서리', '기타'];
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+interface Props { id?: string }
+const { id = 'quoteForm' } = Astro.props;
+---
+<form class="form" id={id} action="/api/quote" method="post" enctype="multipart/form-data" novalidate data-quote-form>
+  <h3>견적 문의</h3>
+  <p class="req-note"><span aria-hidden="true">*</span> 표시는 필수 항목입니다.</p>
+
+  <label><span class="lt">회사명 <span class="req" aria-hidden="true">*</span></span><input name="company" required autocomplete="organization" /></label>
+  <label><span class="lt">담당자 <span class="req" aria-hidden="true">*</span></span><input name="name" required autocomplete="name" /></label>
+  <label><span class="lt">연락처 <span class="req" aria-hidden="true">*</span></span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" /></label>
+  <label>이메일<input name="email" type="email" autocomplete="email" /></label>
+  <label>품목
+    <select name="item">
+      <option value="">선택 안 함</option>
+      {items.map((i) => <option>{i}</option>)}
+    </select>
+  </label>
+  <label>수량<input name="qty" inputmode="numeric" placeholder="예: 3대" /></label>
+  <label class="full">희망 납기<input name="due" type="date" /></label>
+  <label class="full">요청 내용 (사양 · 설치 장소 등)<textarea name="msg"></textarea></label>
+  <label class="full">도면 첨부 <span class="hint">DWG · DXF · STEP · PDF · 이미지, 합계 최대 20MB</span>
+    <input name="files" type="file" multiple accept=".dwg,.dxf,.step,.stp,.pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf" />
+  </label>
+
+  <!-- 스팸 방지용 숨은 칸: 사람은 비워 둡니다 -->
+  <div class="hp" aria-hidden="true">
+    <label>웹사이트<input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <details class="consent full">
+    <summary>개인정보 수집 · 이용 안내</summary>
+    <dl>
+      <div><dt>목적</dt><dd>{privacy.purpose}</dd></div>
+      <div><dt>항목</dt><dd>(필수) {privacy.items.required.join(', ')} / (선택) {privacy.items.optional.join(', ')}</dd></div>
+      <div><dt>보유기간</dt><dd>{privacy.retention}</dd></div>
+      <div><dt>거부 권리</dt><dd>{privacy.refusal}</dd></div>
+    </dl>
+  </details>
+
+  <label class="agree full">
+    <input type="checkbox" name="agree" value="yes" required />
+    <span>개인정보 수집 · 이용에 동의합니다 <span class="req" aria-hidden="true">*</span> <a href="/privacy" target="_blank" rel="noopener">내용 보기<span class="sr-only"> (새 창)</span></a></span>
+  </label>
+
+  {turnstileKey && <div class="cf-turnstile full" data-sitekey={turnstileKey} data-theme="dark"></div>}
+
+  <button type="submit" class="btn btn-red">견적 문의 보내기</button>
+  <p class="msg" role="status" aria-live="polite" data-msg>담당자가 확인 후 연락드립니다. 급한 문의는 <a href={telHref}>{site.tel}</a>으로 전화 주세요.</p>
+</form>
+
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  const MAX = 20 * 1024 * 1024;
+  document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach((form) => {
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    // 입력하면 오류 표시 해제
+    form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute?.('aria-invalid'));
+    form.addEventListener('change', (e) => (e.target as HTMLElement).removeAttribute?.('aria-invalid'));
+    // 제품 상세에서 넘어오면 품목 자동 선택 (/contact?item=장비 프레임)
+    const pre = new URLSearchParams(location.search).get('item');
+    const sel = form.elements.namedItem('item') as HTMLSelectElement;
+    if (pre && Array.from(sel.options).some((o) => o.value === pre)) sel.value = pre;
+    const fail = (text: string) => {
+      msg.className = 'msg err';
+      msg.innerHTML = `${text}<br>전화 <a href="tel:031-366-1136">031-366-1136</a> 또는 이메일 <a href="mailto:fine@fineprofile.co.kr">fine@fineprofile.co.kr</a>로 보내주시면 바로 확인하겠습니다.`;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let bad: HTMLInputElement | null = null;
+      form.querySelectorAll<HTMLInputElement>('[required]').forEach((i) => {
+        const ok = i.type === 'checkbox' ? i.checked : i.value.trim() !== '';
+        i.setAttribute('aria-invalid', String(!ok));
+        if (!ok && !bad) bad = i;
+      });
+      const email = form.elements.namedItem('email') as HTMLInputElement;
+      if (email.value && !email.checkValidity()) { email.setAttribute('aria-invalid', 'true'); bad ??= email; }
+      if (bad) {
+        msg.className = 'msg err';
+        msg.textContent = '필수 항목(*)을 확인해 주세요.';
+        (bad as HTMLInputElement).focus();
+        return;
+      }
+      const files = (form.elements.namedItem('files') as HTMLInputElement).files;
+      const total = files ? Array.from(files).reduce((s, f) => s + f.size, 0) : 0;
+      if (total > MAX) {
+        msg.className = 'msg err';
+        msg.textContent = `첨부 파일이 ${(total / 1048576).toFixed(1)}MB입니다. 합계 20MB 이하로 줄이거나 이메일로 보내주세요.`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '보내는 중…';
+      msg.className = 'msg';
+      msg.textContent = '전송하고 있습니다. 잠시만 기다려 주세요.';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || '전송 실패');
+        form.innerHTML = `<div class="done" tabindex="-1"><p class="eyebrow">RECEIVED</p><h3>견적 문의가 접수되었습니다</h3><p>담당자가 도면과 내용을 검토한 뒤 연락드리겠습니다.<br>급한 문의는 <a href="tel:031-366-1136">031-366-1136</a>으로 전화 주세요.</p></div>`;
+        form.querySelector<HTMLElement>('.done')?.focus();
+      } catch (err) {
+        fail(`전송하지 못했습니다${err instanceof Error && err.message !== '전송 실패' ? ` (${err.message})` : ''}.`);
+        btn.disabled = false;
+        btn.textContent = '견적 문의 보내기';
+        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    });
+  });
+</script>
+
+<style>
+  .form { flex: 1 1 440px; min-width: 0; background: var(--bg); padding: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; color: var(--text); }
+  .form h3 { grid-column: 1 / -1; margin: 0; font-size: 22px; }
+  .req-note { grid-column: 1 / -1; margin: -8px 0 4px; font-size: 13px; color: var(--muted); }
+  .req { color: var(--red-t); }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--soft); }
+  .full { grid-column: 1 / -1; }
+  .hint { font-size: 12px; color: var(--muted); }
+  input, select, textarea { font: inherit; font-size: 16px; color: var(--text); background: var(--input); border: 1px solid var(--line-3); border-radius: var(--radius); padding: 12px 14px; min-height: 48px; }
+  input[type='file'] { padding: 10px; font-size: 14px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--red-t); outline-offset: 1px; border-color: transparent; }
+  [aria-invalid='true'] { border-color: var(--red-t); }
+  textarea { min-height: 120px; resize: vertical; }
+  .agree { flex-direction: row; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.6; }
+  .agree input { min-height: 0; width: 20px; height: 20px; margin: 2px 0 0; padding: 0; accent-color: var(--red); flex: none; }
+  .agree a { color: var(--red-t); }
+  .consent { font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 12px 14px; }
+  .consent summary { cursor: pointer; color: var(--soft); font-size: 14px; }
+  .consent dl { margin: 10px 0 0; display: grid; gap: 6px; line-height: 1.6; }
+  .consent dl div { display: flex; gap: 10px; }
+  .consent dt { width: 64px; flex: none; color: var(--soft); }
+  .consent dd { margin: 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .btn { grid-column: 1 / -1; justify-content: center; }
+  .btn:disabled { opacity: .6; cursor: progress; }
+  .msg { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .msg :global(a) { color: var(--soft); }
+  .msg.err { color: var(--red-t); font-size: 14px; }
+  .form :global(.done) { grid-column: 1 / -1; padding: 24px 0; outline: none; }
+  .form :global(.done h3) { margin: 0; font-size: 26px; }
+  .form :global(.done p:not(.eyebrow)) { margin: 14px 0 0; font-size: 15px; line-height: 1.8; color: var(--soft); }
+  .form :global(.done a) { color: var(--red-t); }
+  @media (max-width: 560px) { .form { grid-template-columns: 1fr; padding: 24px; } }
+</style>

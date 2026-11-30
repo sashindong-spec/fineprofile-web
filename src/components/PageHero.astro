@@ -1,0 +1,48 @@
+---
+/** 하위 페이지 상단 제목 영역 (배경 사진 + 경로 표시) */
+import { Picture } from 'astro:assets';
+import { img } from '../lib/images';
+
+interface Crumb { label: string; href?: string }
+interface Props {
+  eyebrow: string;
+  title: string;
+  desc?: string;
+  image?: string;
+  crumbs?: Crumb[];
+}
+const { eyebrow, title, desc, image = 'hero.jpg', crumbs = [] } = Astro.props;
+const trail: Crumb[] = [{ label: '홈', href: '/' }, ...crumbs];
+---
+<section class="phero" aria-labelledby="page-title" data-anim>
+  <Picture src={img(image)} alt="" class="phero-bg" formats={['avif', 'webp']} widths={[640, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="wrap">
+    <nav aria-label="현재 위치" class="crumbs">
+      <ol>
+        {trail.map((c, i) => (
+          <li>{c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 id="page-title">{title}</h1>
+    {desc && <p class="desc">{desc}</p>}
+  </div>
+</section>
+
+<style>
+  .phero { position: relative; overflow: hidden; padding: calc(var(--header-h) + 96px) 0 72px; border-bottom: 1px solid var(--line-2); }
+  .phero :global(picture) { position: absolute; inset: 0; }
+  .phero :global(.phero-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; animation: ken 18s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes ken { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+  .phero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,15,17,.95) 0%, rgba(14,15,17,.82) 50%, rgba(14,15,17,.5) 100%); }
+  .wrap { position: relative; z-index: 2; }
+  .crumbs ol { list-style: none; margin: 0 0 40px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted); }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; color: var(--dim); }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { color: #fff; }
+  .crumbs [aria-current] { color: var(--soft); }
+  h1 { margin: 0; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.2; font-weight: 900; letter-spacing: -.02em; }
+  .desc { margin: 22px 0 0; max-width: 640px; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.75; color: #C9CCD0; }
+  @media (max-width: 600px) { .phero { padding: calc(var(--header-h) + 56px) 0 56px; } .crumbs ol { margin-bottom: 28px; } }
+</style>

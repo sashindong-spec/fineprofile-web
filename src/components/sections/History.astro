@@ -1,0 +1,30 @@
+---
+import clients from '../../data/clients.json';
+const h = clients.history;
+interface Props { headingLevel?: 'h2' | 'h3'; flush?: boolean }
+const { headingLevel = 'h3', flush = false } = Astro.props;
+const H = headingLevel;
+---
+<div class:list={["hist", { flush }]}>
+  <div class="rv">
+    <p class="eyebrow">{h.eyebrow}</p>
+    <H class="h3">{h.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</H>
+  </div>
+  <ol class="rv">
+    {h.items.map((it) => <li><b>{it.year}</b><span>{it.text}</span></li>)}
+  </ol>
+</div>
+
+<style>
+  .hist { display: flex; flex-wrap: wrap; gap: 56px; margin-top: 110px; }
+  .hist.flush { margin-top: 0; }
+  .hist > div { flex: 1 1 300px; }
+  .eyebrow { margin-bottom: 14px; }
+  ol { flex: 2 1 560px; min-width: 0; margin: 0; padding: 0; list-style: none; border-left: 1px solid #2F3237; }
+  li { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 0 0 26px 28px; position: relative; }
+  li:last-child { padding-bottom: 0; }
+  li::before { content: ''; position: absolute; left: -5px; top: 8px; width: 9px; height: 9px; background: var(--dim); }
+  li:first-child::before { background: var(--red); }
+  li b { font-family: var(--font-en); font-size: 26px; font-weight: 600; width: 64px; line-height: 1.1; }
+  li span { flex: 1 1 320px; font-size: 15px; line-height: 1.7; color: var(--soft); }
+</style>

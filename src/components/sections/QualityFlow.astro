@@ -1,0 +1,30 @@
+---
+import quality from '../../data/quality.json';
+interface Props { flush?: boolean }
+const { flush = false } = Astro.props;
+---
+<div class:list={["flow rv", { flush }]}>
+  <p class="eyebrow">QUALITY FLOW</p>
+  <ol aria-label="품질관리 흐름">
+    {quality.flow.map((s, i) => (
+      <>
+        {i > 0 && <li class="arr" aria-hidden="true">→</li>}
+        <li class={s.end ? 'end' : s.highlight ? 'hl' : undefined}>{s.label}</li>
+      </>
+    ))}
+  </ol>
+  <p class="fnote">{quality.flowNote}</p>
+</div>
+
+<style>
+  .flow { margin-top: 80px; padding: 36px; background: var(--panel); border: 1px solid var(--line); }
+  .flow.flush { margin-top: 0; }
+  .eyebrow { font-size: 15px; margin-bottom: 22px; }
+  ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; }
+  li { padding: 10px 16px; border: 1px solid var(--line-3); }
+  li.arr { border: 0; padding: 0; color: var(--dim); }
+  li.hl { border-color: var(--red); }
+  li.end { background: var(--red); border-color: var(--red); font-weight: 700; }
+  .fnote { margin: 22px 0 0; font-size: 15px; line-height: 1.7; color: var(--lead); }
+  @media (max-width: 600px) { .flow { padding: 24px; } }
+</style>

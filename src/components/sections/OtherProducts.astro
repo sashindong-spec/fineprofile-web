@@ -1,0 +1,14 @@
+---
+import products from '../../data/products.json';
+---
+<div class="also rv">
+  <b>ALSO AVAILABLE</b>
+  <ul>{products.others.map((o) => <li>{o}</li>)}</ul>
+</div>
+
+<style>
+  .also { margin-top: 72px; padding: 28px 32px; background: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 15px; color: var(--line); }
+  .also b { font-family: var(--font-en); letter-spacing: .2em; color: var(--light-red); }
+  .also ul { display: contents; list-style: none; }
+  .also li { margin: 0; }
+</style>

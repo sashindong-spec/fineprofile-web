@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ZoomImage from '../components/ZoomImage.astro';
+import QualityFlow from '../components/sections/QualityFlow.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import quality from '../data/quality.json';
+import { img } from '../lib/images';
+const iso = (d: string) => d.replaceAll('.', '-');
+---
+<BaseLayout title="품질 · 인증" description="ISO 9001(품질) · ISO 14001(환경) · ISO 45001(안전보건) 인증, 삼성표준인증원(SSR). 공정 · 출하 검사와 성적서로 추적 가능한 품질을 제공합니다.">
+  <PageHero
+    eyebrow={quality.eyebrow}
+    title="품질 · 인증"
+    desc="국제 표준으로 품질 · 환경 · 안전보건을 관리하고, 공정마다 검사 기록을 남깁니다."
+    image="p-cut1.jpg"
+    crumbs={[{ label: '품질 · 인증' }]}
+  />
+
+  <section class="sec" aria-labelledby="iso-title">
+    <div class="wrap">
+      <div class="head-row rv">
+        <h2 class="h2" id="iso-title">{quality.titleLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+        <p>인증기관 {quality.certBody}<br />인증범위: {quality.scope}</p>
+      </div>
+      <ul class="cards rv">
+        {quality.certifications.map((c) => (
+          <li>
+            <p class="code">{c.code}</p>
+            <h3>{c.name}</h3>
+            <dl>
+              <div><dt>유효기간</dt><dd><time datetime={iso(c.from)}>{c.from}</time> ~ <time datetime={iso(c.to)}>{c.to}</time></dd></div>
+              <div><dt>인증기관</dt><dd>{quality.certBody}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <p class="note">그 밖의 인증: {quality.extra.join(' · ')}</p>
+
+      <div class="cert-wrap rv">
+        <h3 class="h3">인증서</h3>
+        <ZoomImage src={img(quality.certImage.file)} alt={quality.certImage.alt} class="cert" sizes="(max-width: 1100px) 100vw, 1030px" widths={[600, 1030]} />
+        <p class="hint">인증서를 누르면 크게 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="flow-title">
+    <div class="wrap">
+      <p class="eyebrow">QUALITY CONTROL</p>
+      <h2 class="h2 rv" id="flow-title">도면 검토부터 출하까지<br />단계마다 검사합니다</h2>
+      <div class="gap"><QualityFlow flush /></div>
+      <a class="more" href="/process">제조공정 · 설비 보기 →</a>
+    </div>
+  </section>
+
+  <ContactSection withForm={false} />
+</BaseLayout>
+
+<style>
+  .cards { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .cards li { background: var(--bg); padding: 32px 28px; border-top: 3px solid var(--red); }
+  .code { margin: 0; font-family: var(--font-en); font-size: 32px; font-weight: 600; line-height: 1.1; }
+  .cards h3 { margin: 10px 0 0; font-size: 18px; font-weight: 700; color: var(--soft); }
+  dl { margin: 24px 0 0; display: grid; gap: 10px; font-size: 14px; }
+  dl div { display: flex; gap: 12px; }
+  dt { width: 64px; flex: none; color: var(--muted); }
+  dd { margin: 0; color: var(--soft); }
+  .note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+  .cert-wrap { margin-top: 96px; max-width: 1030px; }
+  .cert-wrap .h3 { margin-bottom: 24px; }
+  .cert-wrap :global(.card.cert) { background: transparent; }
+  .cert-wrap :global(.card.cert img) { height: auto; object-fit: contain; }
+  .cert-wrap :global(.card.cert:hover img) { transform: none; }
+  .hint { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .gap { margin-top: 44px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+</style>

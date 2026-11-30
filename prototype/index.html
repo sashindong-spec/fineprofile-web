@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화인프로파일 | 알루미늄 프로파일 장비 프레임 · 클린부스 제작</title>
+<meta name="description" content="반도체·디스플레이·2차전지 장비 프레임, 클린부스, 작업대·컨베이어 제작. 도면 검토부터 절단·가공·조립·현장 설치까지 원스톱. 경기도 화성 자가공장 2곳, ISO 9001·14001·45001 인증.">
+<meta name="keywords" content="알루미늄 프로파일, 장비 프레임, 반도체 장비 프레임, 클린부스, 작업대, 컨베이어, 프로파일 가공, 화성, 화인프로파일">
+<meta property="og:type" content="website">
+<meta property="og:title" content="화인프로파일 — 첨단 산업의 기초, 프레임을 만듭니다">
+<meta property="og:description" content="알루미늄 프로파일 장비 프레임 · 클린부스 · 작업대. 설계부터 설치까지 원스톱.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<meta property="og:url" content="https://fineprofile.co.kr">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#0E0F11;--bg2:#121316;--panel:#16181B;--line:#2A2D31;--text:#F2F2F0;--muted:#A9ADB3;--soft:#D7D9DC;--red:#E2231A;--red-t:#FF6A60;--max:1320px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 18px;font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:.24em;font-weight:600;color:var(--red-t)}
+.h2{margin:0;font-size:clamp(28px,3.4vw,46px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:17px;line-height:1.85;color:#BFC3C8}
+.sec{padding:140px 0}
+.alt{background:var(--bg2);border-top:1px solid #23262A;border-bottom:1px solid #23262A}
+.split{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.split>*{flex:1 1 460px;min-width:0}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.head-row p{margin:0;max-width:440px;font-size:16px;line-height:1.8;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;font-weight:700;font-size:17px;text-decoration:none;border-radius:2px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:filter .2s,background .2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{filter:brightness(1.12)}
+.btn-dark{background:var(--bg);color:#fff}.btn-dark:hover{filter:brightness(1.6)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;font-weight:500}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.card{overflow:hidden;position:relative;margin:0;background:#1b1d20}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover img{transform:scale(1.05)}
+.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;font-size:14px;font-weight:500;background:linear-gradient(0deg,rgba(14,15,17,.9),rgba(14,15,17,0))}
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.12);transition:background .3s,backdrop-filter .3s}
+.hdr.solid{background:rgba(14,15,17,.92);backdrop-filter:blur(10px)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo img{height:32px;width:auto}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
+.nav a{color:var(--soft);text-decoration:none}.nav a:hover{color:#fff}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px;color:#fff}
+.menu-btn{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;padding:10px}
+@media (max-width:900px){
+ .menu-btn{display:block}
+ .nav{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(14,15,17,.98);border-bottom:1px solid var(--line);padding:8px 24px 24px;display:none}
+ .nav.open{display:flex}
+ .nav a{padding:14px 0;border-bottom:1px solid #1f2124;font-size:17px}
+ .nav .btn{margin-top:16px;justify-content:center;border:0}
+}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:ken 18s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.72) 45%,rgba(14,15,17,.2) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:280px;z-index:1;background:linear-gradient(0deg,var(--bg),rgba(14,15,17,0))}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{margin:0;font-size:clamp(40px,6.2vw,84px);line-height:1.12;font-weight:900;letter-spacing:-.02em}
+.hero .sub{margin:28px 0 0;max-width:640px;font-size:clamp(16px,1.5vw,20px);line-height:1.7;color:#C9CCD0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18);margin:88px 0 56px}
+.stats div{padding:28px 24px 0 0;display:flex;flex-direction:column;gap:6px}
+.stats b{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:600;line-height:1}
+.stats b i{font-style:normal;color:#FF4A3F}
+.stats span{font-size:14px;color:var(--muted)}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:44px}}
+/* marquee */
+.marquee{border-top:1px solid #23262A;border-bottom:1px solid #23262A;background:var(--bg2);overflow:hidden;padding:22px 0}
+.marquee-track{display:flex;gap:56px;width:max-content;font-family:'Barlow Condensed','Noto Sans KR',sans-serif;font-size:24px;font-weight:600;letter-spacing:.06em;color:#7D838A;white-space:nowrap;animation:scroll 40s linear infinite}
+.marquee-track em{font-style:normal;color:var(--red)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* about */
+.vision{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:44px;border:1px solid var(--line)}
+.vision div{background:var(--bg);padding:22px}
+.vision b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:15px;letter-spacing:.12em;color:var(--red-t);font-weight:600}
+.vision span{display:block;margin-top:8px;font-size:15px;line-height:1.6;color:var(--soft)}
+@media (max-width:600px){.vision{grid-template-columns:1fr}}
+.about-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.about-imgs .wide{grid-column:span 2;aspect-ratio:16/10}
+.about-imgs .sq{aspect-ratio:1/1}
+.tag{position:absolute;left:16px;bottom:14px;font-size:13px;background:rgba(14,15,17,.8);padding:6px 10px}
+/* film */
+.film{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.5);margin-top:40px}
+.film video{width:100%;height:100%;object-fit:cover}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.steps div{background:var(--bg);padding:30px 24px;display:flex;flex-direction:column;gap:10px}
+.steps b{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--red)}
+.steps strong{font-size:20px}
+.steps span{font-size:14px;line-height:1.6;color:var(--muted)}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.photos .card{aspect-ratio:4/3}
+@media (max-width:900px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fac{display:flex;flex-wrap:wrap;gap:56px;margin-top:96px;align-items:flex-start}
+.fac>div:first-child{flex:1 1 320px}.fac>div:last-child{flex:2 1 520px;overflow-x:auto}
+.fac h3{margin:0;font-size:30px;line-height:1.35;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;padding:14px 0;border-bottom:2px solid var(--red)}
+th:last-child,td:last-child{text-align:right}
+td{padding:14px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+td:last-child{font-family:'Barlow Condensed',sans-serif;font-size:20px}
+/* products */
+.light{background:#EEEEEB;color:#141518}
+.light .eyebrow{color:#C11A12;font-weight:700}
+.light .head-row p{color:#4A4E54}
+.prod-list{margin-top:64px;display:flex;flex-direction:column;gap:72px}
+.prod{display:flex;flex-wrap:wrap;gap:40px}
+.prod-info{flex:1 1 280px;min-width:0;border-top:2px solid #141518;padding-top:20px}
+.prod-info .no{margin:0;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:#C11A12}
+.prod-info h3{margin:8px 0 0;font-size:28px;font-weight:800}
+.prod-info p{margin:14px 0 0;font-size:15px;line-height:1.75;color:#4A4E54}
+.prod-info ul{margin:16px 0 0;padding:0 0 0 18px;font-size:14px;line-height:1.8;color:#2A2D31}
+.prod-imgs{flex:3 1 620px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prod-imgs .card{aspect-ratio:1/1;cursor:zoom-in}
+.prod-imgs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.prod-imgs.four .card{aspect-ratio:3/4}
+@media (max-width:600px){.prod-imgs,.prod-imgs.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.also{margin-top:72px;padding:28px 32px;background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;font-size:15px;color:#2A2D31}
+.also b{font-family:'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#C11A12}
+/* quality */
+.iso{margin-top:40px;border-top:1px solid var(--line)}
+.iso div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.iso b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:600}
+.iso small{font-size:14px;color:var(--muted)}
+.iso time{font-size:14px;color:var(--soft)}
+.note{margin:18px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}
+.flow{margin-top:80px;padding:36px;background:var(--panel);border:1px solid var(--line)}
+.flow ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px}
+.flow li{padding:10px 16px;border:1px solid #3A3E44}
+.flow li.arr{border:0;padding:0;color:#6B7076}
+.flow li.hl{border-color:var(--red)}
+.flow li.end{background:var(--red);border-color:var(--red);font-weight:700}
+/* clients / history */
+.clients{margin-top:48px;background:var(--bg);padding:12px}
+.clients img{width:100%;height:auto}
+.hist{display:flex;flex-wrap:wrap;gap:56px;margin-top:110px}
+.hist>div{flex:1 1 300px}
+.hist h3{margin:0;font-size:30px;line-height:1.35;font-weight:800}
+.hist ol{flex:2 1 560px;min-width:0;margin:0;padding:0;list-style:none;border-left:1px solid #2F3237}
+.hist li{display:flex;flex-wrap:wrap;gap:6px 28px;padding:0 0 26px 28px;position:relative}
+.hist li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;background:#6B7076}
+.hist li:first-child::before{background:var(--red)}
+.hist li b{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:600;width:64px;line-height:1.1}
+.hist li span{flex:1 1 320px;font-size:15px;line-height:1.7;color:var(--soft)}
+/* ceo */
+.ceo{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.ceo img{width:100%;max-width:300px;height:auto;flex:0 1 300px}
+.ceo>div{flex:1 1 480px;min-width:0;max-width:900px}
+.ceo .han{margin:0;font-size:22px;font-weight:700;letter-spacing:.3em;color:var(--red-t)}
+.ceo .quote{margin:18px 0 0;font-size:clamp(30px,3.6vw,50px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.chips span{font-size:14px;padding:8px 14px;border:1px solid #3A3E44;color:var(--soft)}
+/* contact */
+.contact{position:relative;overflow:hidden;background:var(--red)}
+.contact>img{position:absolute;right:0;top:0;height:100%;width:50%;object-fit:cover;opacity:.2;mix-blend-mode:multiply}
+.contact .wrap{position:relative;display:flex;flex-wrap:wrap;gap:56px;padding-top:120px;padding-bottom:120px}
+.contact .eyebrow{color:#fff;font-weight:700}
+.contact-l{flex:1 1 420px;min-width:0}
+.contact-l h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:1.22;font-weight:900;letter-spacing:-.02em}
+.contact-l p{margin:24px 0 0;max-width:520px;font-size:18px;line-height:1.75}
+.contact-l .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.form{flex:1 1 440px;min-width:0;background:var(--bg);padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form h3{grid-column:1/-1;margin:0 0 4px;font-size:22px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;color:var(--text);background:#17191c;border:1px solid #3A3E44;border-radius:2px;padding:12px 14px;min-height:48px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--red-t);outline-offset:1px;border-color:transparent}
+.form textarea{min-height:120px;resize:vertical}
+.form .btn{grid-column:1/-1;justify-content:center}
+.form small{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.6}
+@media (max-width:560px){.form{grid-template-columns:1fr;padding:24px}}
+/* footer */
+footer{background:#0A0B0C;border-top:1px solid #1E2124;padding:72px 0 40px}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+@media (max-width:900px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.foot{grid-template-columns:1fr}}
+.foot h4{margin:0 0 12px;font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:.2em;font-weight:600;color:var(--red-t)}
+.foot p{margin:0 0 16px;font-size:15px;line-height:1.8;color:var(--soft)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--red-t)}
+.maplinks{display:flex;gap:8px;flex-wrap:wrap}
+.maplinks a{font-size:13px;padding:6px 10px;border:1px solid #3A3E44}
+.copy{margin-top:56px;padding-top:24px;border-top:1px solid #1E2124;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8A9097}
+/* floating CTA (mobile) */
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:none;min-height:52px;padding:0 22px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media (max-width:900px){.fab{display:inline-flex}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:88vh;object-fit:contain}
+.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;background:none;border:1px solid #555;color:#fff;font-size:24px;cursor:pointer}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero-bg,.marquee-track{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:600px){.wrap{padding:0 20px}.sec{padding:96px 0}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+<div class="wrap">
+<a href="#top" class="logo" aria-label="화인프로파일 홈"><img src="assets/img/logo.png" alt="Fine Profile 화인프로파일" width="136" height="32"></a>
+<button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a href="#about">회사소개</a>
+<a href="#process">제조공정</a>
+<a href="#products">제품</a>
+<a href="#quality">품질·인증</a>
+<a href="#clients">고객사</a>
+<a href="#contact" class="btn btn-red">견적 문의</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="top">
+<img class="hero-bg" src="assets/img/hero.jpg" alt="" aria-hidden="true">
+<div class="wrap">
+<div style="padding-top:160px">
+<p class="eyebrow" style="letter-spacing:.28em">SINCE 2015 · ALUMINUM PROFILE STRUCTURE</p>
+<h1>첨단 산업의 기초,<br>프레임을 만듭니다</h1>
+<p class="sub">반도체 · 디스플레이 · 2차전지 장비의 뼈대가 되는 알루미늄 프로파일 구조물.<br>도면 검토부터 절단 · 가공 · 조립 · 현장 설치까지, 화인이 직접 책임집니다.</p>
+<div class="ctas">
+<a href="#contact" class="btn btn-red">도면으로 견적 받기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+<a href="#film" class="btn btn-ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>홍보영상 보기</a>
+</div>
+</div>
+<div class="stats">
+<div><b data-count="2015">2015</b><span>설립</span></div>
+<div><b><span data-count="11" style="font-size:inherit;color:inherit">11</span><i>+</i></b><span>년 장비 프레임 제작</span></div>
+<div><b data-count="2">2</b><span>자가공장 (경기 화성 향남)</span></div>
+<div><b>ISO 3</b><span>품질 · 환경 · 안전보건 인증</span></div>
+</div>
+</div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+<div class="marquee-track">
+<span>SEMICONDUCTOR 반도체</span><em>/</em><span>DISPLAY LCD · LED</span><em>/</em><span>SECONDARY BATTERY 2차전지</span><em>/</em><span>FACTORY AUTOMATION 자동화 라인</span><em>/</em><span>SMART FARM 스마트팜</span><em>/</em>
+<span>SEMICONDUCTOR 반도체</span><em>/</em><span>DISPLAY LCD · LED</span><em>/</em><span>SECONDARY BATTERY 2차전지</span><em>/</em><span>FACTORY AUTOMATION 자동화 라인</span><em>/</em><span>SMART FARM 스마트팜</span><em>/</em>
+</div>
+</div>
+
+<section class="sec" id="about">
+<div class="wrap split">
+<div class="rv">
+<p class="eyebrow">ABOUT HWAIN</p>
+<h2 class="h2">고객의 설비가 멈추지 않도록,<br>보이지 않는 곳까지 단단하게</h2>
+<p class="lead" style="margin-top:32px">화인은 2015년 설립 이후 알루미늄 프로파일 하나로 반도체 · 디스플레이 · 2차전지 장비의 뼈대를 만들어 왔습니다. 장비 프레임은 겉으로 잘 드러나지 않지만, 설비의 정밀도와 수명을 결정하는 기초입니다.</p>
+<p class="lead" style="margin-top:16px">경기도 화성 향남의 자가공장 2곳에서 설계 · 가공 · 조립을 내재화해, 외주에 의존하지 않는 품질과 납기를 지킵니다.</p>
+<div class="vision">
+<div><b>01 INVISIBLE TRUST</b><span>기술력으로 쌓는 보이지 않는 신뢰</span></div>
+<div><b>02 CORE TECHNOLOGY</b><span>핵심 기술로 기대 이상의 가치</span></div>
+<div><b>03 CO-REVOLUTION</b><span>고객과 함께 만드는 미래 시장</span></div>
+</div>
+</div>
+<div class="about-imgs rv">
+<figure class="card wide"><img src="assets/img/factory-twin.jpg" alt="경기도 화성 향남 화인 자가공장 전경" loading="lazy"><span class="tag">1공장 · 2공장 — 경기도 화성시 향남읍</span></figure>
+<figure class="card sq"><img src="assets/img/frame-glass.jpg" alt="장비 프레임 내부" loading="lazy"></figure>
+<figure class="card sq"><img src="assets/img/frame-robot.jpg" alt="알루미늄 프로파일 장비 프레임" loading="lazy"></figure>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="film" style="padding:120px 0">
+<div class="wrap">
+<div class="head-row rv">
+<div><p class="eyebrow">BRAND FILM</p><h2 class="h2">모든 첨단 설비는<br>견고한 프레임 위에 세워집니다</h2></div>
+<p>화인프로파일 홍보영상 · 68초</p>
+</div>
+<div class="film rv">
+<video src="assets/video/hwain-film.mp4" poster="assets/img/film-poster.jpg" controls playsinline preload="none" aria-label="화인프로파일 홍보영상"></video>
+</div>
+</div>
+</section>
+
+<section class="sec" id="process">
+<div class="wrap">
+<p class="eyebrow">ONE-STOP PROCESS</p>
+<div class="head-row rv">
+<h2 class="h2">도면 한 장에서 현장 설치까지,<br>전 공정을 직접 책임집니다</h2>
+<p>공정을 쪼개 외주로 넘기지 않습니다. 한 회사가 끝까지 책임지기 때문에 커뮤니케이션 비용과 납기 리스크가 줄어듭니다.</p>
+</div>
+<div class="steps rv">
+<div><b>01</b><strong>설계</strong><span>도면 · 사양 검토, 구조 설계, 견적</span></div>
+<div><b>02</b><strong>절단</strong><span>프로파일 정밀 절단</span></div>
+<div><b>03</b><strong>가공</strong><span>MCT · 밀링 · 탭핑 가공</span></div>
+<div><b>04</b><strong>조립</strong><span>숙련 인력 정밀 조립</span></div>
+<div><b>05</b><strong>검사</strong><span>공정 · 출하 검사, 성적서 발행</span></div>
+<div><b>06</b><strong>설치</strong><span>고객 현장 설치 및 사후 대응</span></div>
+</div>
+<div class="photos rv">
+<figure class="card"><img src="assets/img/p-cut1.jpg" alt="프로파일 절단기" loading="lazy"><figcaption>절단 · 프로파일 절단기</figcaption></figure>
+<figure class="card"><img src="assets/img/p-cut2.jpg" alt="MCT 가공 설비" loading="lazy"><figcaption>가공 · MCT 4000×550</figcaption></figure>
+<figure class="card"><img src="assets/img/p-assy.jpg" alt="조립 및 라인 구축 현장" loading="lazy"><figcaption>조립 · 라인 구축</figcaption></figure>
+<figure class="card"><img src="assets/img/p-install.jpg" alt="고객 현장 설치" loading="lazy"><figcaption>설치 · 고객 현장</figcaption></figure>
+</div>
+<div class="fac rv">
+<div>
+<p class="eyebrow" style="margin-bottom:14px">FACILITIES</p>
+<h3>절단부터 조립까지<br>설비를 내재화했습니다</h3>
+<p class="lead" style="margin-top:20px;font-size:16px;color:var(--muted)">MCT 3대를 포함한 자체 가공 설비로 장척 프로파일(4,000mm급 가공 베드)까지 사내에서 처리합니다.</p>
+</div>
+<div>
+<table>
+<thead><tr><th scope="col">설비명</th><th scope="col">수량(대)</th></tr></thead>
+<tbody>
+<tr><td>MCT 6.5호</td><td>2</td></tr>
+<tr><td>MCT (4000×550)</td><td>1</td></tr>
+<tr><td>프로파일 절단기</td><td>1</td></tr>
+<tr><td>프로파일 가공기</td><td>1</td></tr>
+<tr><td>밀링 &amp; 드릴</td><td>1</td></tr>
+<tr><td>에어탭핑기</td><td>1</td></tr>
+<tr><td>탁상드릴</td><td>5</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec light" id="products">
+<div class="wrap">
+<p class="eyebrow">PRODUCTS</p>
+<div class="head-row rv">
+<h2 class="h2">고객 도면 그대로,<br>장비의 뼈대를 만듭니다</h2>
+<p>다품종 소량 주문제작. 하중과 진동을 고려한 구조 설계로 장비의 정밀도를 지킵니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+</div>
+<div class="prod-list">
+<div class="prod rv">
+<div class="prod-info"><p class="no">01</p><h3>장비 프레임</h3><p>반도체 · LCD · LED · 2차전지 장비의 베이스 프레임. 커버 일체형, 공정용 지그 프레임, 다단 구조까지 도면대로 제작합니다.</p><ul><li>아크릴 · 판넬 마감</li><li>도어 · 캐스터 · 레벨러 옵션</li></ul></div>
+<div class="prod-imgs">
+<figure class="card"><img src="assets/img/frm0.jpg" alt="판넬 마감 장비 프레임" loading="lazy"></figure>
+<figure class="card"><img src="assets/img/frm1.jpg" alt="아크릴 커버 일체형 장비 프레임" loading="lazy"></figure>
+<figure class="card"><img src="assets/img/frm2.jpg" alt="공정용 다단 지그 프레임" loading="lazy"></figure>
+</div>
+</div>
+<div class="prod rv">
+<div class="prod-info"><p class="no">02</p><h3>클린부스 · 장비 커버</h3><p>청정 공정용 판넬 부스와 설비 보호 · 작업자 안전을 위한 펜스와 커버.</p><ul><li>클린부스 · 안전 펜스</li><li>아크릴 · 판넬 마감 커버</li></ul></div>
+<div class="prod-imgs">
+<figure class="card"><img src="assets/img/booth0.jpg" alt="판넬형 클린부스" loading="lazy"></figure>
+<figure class="card"><img src="assets/img/booth1.jpg" alt="장비 커버 프레임" loading="lazy"></figure>
+<figure class="card"><img src="assets/img/booth2.jpg" alt="아크릴 장비 커버" loading="lazy"></figure>
+</div>
+</div>
+<div class="prod rv">
+<div class="prod-info"><p class="no">03</p><h3>작업대 · 컨베이어 · 대차</h3><p>현장 동선에 맞춰 설계하고 라인 단위로 구축합니다.</p><ul><li>작업대 (ESD 매트 · 선반 · 조명)</li><li>벨트 · 롤러 컨베이어</li><li>적재 · 이송 대차, 패널 보관 랙</li></ul></div>
+<div class="prod-imgs four">
+<figure class="card"><img src="assets/img/line0.jpg" alt="라인 작업대" loading="lazy"></figure>
+<figure class="card"><img src="assets/img/line1.jpg" alt="벨트 컨베이어" loading="lazy"></figure>
+<figure class="card"><img src="assets/img/line2.jpg" alt="다단 적재 대차" loading="lazy"></figure>
+<figure class="card"><img src="assets/img/line3.jpg" alt="패널 보관 랙" loading="lazy"></figure>
+</div>
+</div>
+</div>
+<div class="also rv"><b>ALSO AVAILABLE</b><span>알루미늄 프로파일 · 악세서리</span><span>덕트 · 앵글 · 배관</span><span>스마트팜(수경재배) 프레임</span><span>백년관 · 퀵커플링 파이프 시스템 (대리점)</span></div>
+</div>
+</section>
+
+<section class="sec" id="quality">
+<div class="wrap">
+<div class="split">
+<div class="rv">
+<p class="eyebrow">QUALITY</p>
+<h2 class="h2">국제 표준으로 관리하는<br>품질 · 환경 · 안전</h2>
+<div class="iso">
+<div><span><b>ISO 9001:2015</b><small>품질경영시스템</small></span><time>2026.07.21 ~ 2029.07.20</time></div>
+<div><span><b>ISO 14001:2015</b><small>환경경영시스템</small></span><time>2026.08.08 ~ 2029.08.07</time></div>
+<div><span><b>ISO 45001:2018</b><small>안전보건경영시스템</small></span><time>2026.08.08 ~ 2029.08.07</time></div>
+</div>
+<p class="note">인증기관 삼성표준인증원(SSR) · 인증범위: 반도체 장비에 대한 기계기구(프레임) 제조 · 벤처기업 인증</p>
+</div>
+<figure class="rv" style="margin:0;cursor:zoom-in" data-zoom><img src="assets/img/certs.jpg" alt="ISO 9001 · 14001 · 45001 인증서" loading="lazy" style="width:100%;height:auto"></figure>
+</div>
+<div class="flow rv">
+<p class="eyebrow" style="font-size:15px;margin-bottom:22px">QUALITY FLOW</p>
+<ol>
+<li>도면 검토</li><li class="arr" aria-hidden="true">→</li><li>견적</li><li class="arr" aria-hidden="true">→</li><li>계약 · 발주</li><li class="arr" aria-hidden="true">→</li><li>작업지시</li><li class="arr" aria-hidden="true">→</li><li>절단 · 가공</li><li class="arr" aria-hidden="true">→</li><li>조립</li><li class="arr" aria-hidden="true">→</li><li class="hl">공정검사</li><li class="arr" aria-hidden="true">→</li><li class="hl">출하검사</li><li class="arr" aria-hidden="true">→</li><li class="end">출하</li>
+</ol>
+<p style="margin:22px 0 0;font-size:15px;line-height:1.7;color:#BFC3C8">공정 · 출하 단계마다 측정 데이터와 검사 성적서를 남겨 추적 가능한 품질을 제공합니다.</p>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="clients">
+<div class="wrap">
+<p class="eyebrow">CLIENTS</p>
+<h2 class="h2 rv">국내 대표 장비 기업과 함께합니다</h2>
+<div class="clients rv"><img src="assets/img/clients.jpg" alt="주요 고객사: 세메스, 삼성전자, SFA, 디에이테크놀로지, YTS, LG에너지솔루션, 시스템알앤디, 삼익THK, 에이앤아이" loading="lazy"></div>
+<div class="hist">
+<div class="rv"><p class="eyebrow" style="margin-bottom:14px">HISTORY</p><h3>10년의 성장,<br>그리고 다음 도약</h3></div>
+<ol class="rv">
+<li><b>2026</b><span>ISO 45001 인증 · 공급처 확대: 제이엔솔루션, 씨엔1, 창공FA, 서영쎄미텍</span></li>
+<li><b>2023</b><span>공장 확장 이전 · 공급처 확대: 에이아이티, 에이치피케이, 삼익THK, 에이앤아이</span></li>
+<li><b>2022</b><span>ISO 14001 인증</span></li>
+<li><b>2021</b><span>공급처 확대: 와이티에스</span></li>
+<li><b>2020</b><span>공급처 확대: 신우에이엔티</span></li>
+<li><b>2019</b><span>벤처기업 인증 · 공급처 확대: 시스템알앤디</span></li>
+<li><b>2018</b><span>공급처 확대: 윤텍</span></li>
+<li><b>2017</b><span>ISO 9001 · 14001 인증 · 공급처 확대: 디에이테크놀러지</span></li>
+<li><b>2016</b><span>자가공장 이전 · 백년관 및 퀵커플링 파이프 시스템 대리점 체결</span></li>
+<li style="padding-bottom:0"><b>2015</b><span>화인 설립</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap ceo rv">
+<div>
+<p class="han">勤者必成</p>
+<p class="quote">부지런한 자는<br>반드시 이룹니다</p>
+<p class="lead" style="margin-top:28px;max-width:620px">성실함이 곧 품질이라는 믿음으로 일합니다. 저희는 도면 검토부터 설치까지 모든 공정을 직접 책임지며, 고객이 기대하는 그 이상의 품질로 ‘보이지 않는 신뢰’를 쌓아가겠습니다.</p>
+<p style="margin:28px 0 0;font-size:15px;color:var(--soft)">화인 대표 <strong style="font-size:18px;margin-left:6px">이현숙</strong></p>
+<div class="chips"><span>고객만족 · 최고의 제품에 혼신을</span><span>창조 · 함께 미래를</span><span>환경 · 일터와 삶의 터전을</span><span>윤리 · 법규와 윤리규범 준수</span></div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<img src="assets/img/frame-robot.jpg" alt="" aria-hidden="true" loading="lazy">
+<div class="wrap">
+<div class="contact-l">
+<p class="eyebrow">REQUEST A QUOTE</p>
+<h2>도면 한 장이면<br>충분합니다</h2>
+<p>CAD 도면(DWG · STEP · PDF)이나 사양을 보내주시면 구조 검토와 함께 견적을 회신드립니다.</p>
+<div class="ctas">
+<a href="tel:031-366-1136" class="btn btn-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>031-366-1136</a>
+<a href="mailto:fine@fineprofile.co.kr" class="btn btn-ghost">fine@fineprofile.co.kr</a>
+</div>
+</div>
+<form class="form" id="quoteForm" novalidate>
+<h3>견적 문의</h3>
+<label>회사명 *<input name="company" required autocomplete="organization"></label>
+<label>담당자 *<input name="name" required autocomplete="name"></label>
+<label>연락처 *<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>이메일<input name="email" type="email" autocomplete="email"></label>
+<label>품목<select name="item"><option>장비 프레임</option><option>클린부스 · 장비 커버</option><option>작업대 · 컨베이어 · 대차</option><option>프로파일 · 악세서리</option><option>기타</option></select></label>
+<label>희망 납기<input name="due" type="date"></label>
+<label class="full">요청 내용 (수량 · 사양 · 설치 장소 등)<textarea name="msg"></textarea></label>
+<button type="submit" class="btn btn-red">메일로 문의 보내기</button>
+<small id="formMsg" role="status">버튼을 누르면 입력하신 내용이 담긴 메일 창이 열립니다. 도면 파일은 메일에 첨부해 주세요.</small>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="foot">
+<div><img src="assets/img/logo.png" alt="Fine Profile 화인프로파일" style="height:36px;width:auto" loading="lazy"><p style="margin-top:20px;color:var(--muted);font-size:14px">첨단 산업의 기초,<br>화인프로파일이 함께합니다.</p></div>
+<div><h4>1공장</h4><p>경기도 화성시 향남읍<br>서봉로 395-104</p>
+<div class="maplinks"><a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%EC%84%9C%EB%B4%89%EB%A1%9C%20395-104" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%EC%84%9C%EB%B4%89%EB%A1%9C%20395-104" target="_blank" rel="noopener">카카오맵</a></div></div>
+<div><h4>2공장</h4><p>경기도 화성시 향남읍<br>한두골안길 47</p>
+<div class="maplinks"><a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%ED%95%9C%EB%91%90%EA%B3%A8%EC%95%88%EA%B8%B8%2047" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%ED%95%9C%EB%91%90%EA%B3%A8%EC%95%88%EA%B8%B8%2047" target="_blank" rel="noopener">카카오맵</a></div>
+<p style="margin-top:12px;font-size:13px;color:var(--muted)">동오사거리에서 양감 방향 → 화신지관 앞 좌회전</p></div>
+<div><h4>CONTACT</h4><p>TEL <a href="tel:031-366-1136">031-366-1136</a><br>MAIL <a href="mailto:fine@fineprofile.co.kr">fine@fineprofile.co.kr</a><br>WEB fineprofile.co.kr</p></div>
+</div>
+<div class="copy"><span>화인(HWAIN) · 대표 이현숙 · 사업자등록번호 [사업자번호 입력]</span><span>© 2026 HWAIN · FINE PROFILE. All rights reserved.</span></div>
+</div>
+</footer>
+
+<a href="#contact" class="btn btn-red fab">견적 문의</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button type="button" id="lbClose" aria-label="닫기">×</button><img id="lbImg" alt=""></div>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  } else {document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbClose=document.getElementById('lbClose'),last;
+  function openLb(img){last=document.activeElement;lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open');lbClose.focus()}
+  function closeLb(){lb.classList.remove('open');if(last)last.focus()}
+  document.querySelectorAll('.prod-imgs .card,[data-zoom]').forEach(function(f){
+    f.setAttribute('tabindex','0');f.setAttribute('role','button');
+    var img=f.querySelector('img');f.setAttribute('aria-label',img.alt+' 크게 보기');
+    f.addEventListener('click',function(){openLb(img)});
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}});
+  });
+  lbClose.addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+
+  var form=document.getElementById('quoteForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=null;
+    form.querySelectorAll('[required]').forEach(function(i){var ok=i.value.trim()!=='';i.setAttribute('aria-invalid',!ok);i.style.borderColor=ok?'':'#FF6A60';if(!ok&&!bad)bad=i});
+    if(bad){bad.focus();return}
+    var d=new FormData(form);
+    var body=['[홈페이지 견적 문의]','회사명: '+d.get('company'),'담당자: '+d.get('name'),'연락처: '+d.get('phone'),'이메일: '+(d.get('email')||'-'),'품목: '+d.get('item'),'희망 납기: '+(d.get('due')||'-'),'','요청 내용:',d.get('msg')||'-','','※ 도면 파일을 첨부해 주세요.'].join('\n');
+    document.getElementById('formMsg').textContent='메일 작성 창을 열었습니다. 창이 열리지 않으면 fine@fineprofile.co.kr 로 직접 보내주시거나 031-366-1136으로 전화 주세요.';
+    location.href='mailto:fine@fineprofile.co.kr?subject='+encodeURIComponent('[견적문의] '+d.get('company')+' - '+d.get('item'))+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

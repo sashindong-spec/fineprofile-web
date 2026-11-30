@@ -1,0 +1,25 @@
+{
+  "eyebrow": "QUALITY",
+  "titleLines": ["국제 표준으로 관리하는", "품질 · 환경 · 안전"],
+  "certifications": [
+    { "code": "ISO 9001:2015", "name": "품질경영시스템", "from": "2026.07.21", "to": "2029.07.20" },
+    { "code": "ISO 14001:2015", "name": "환경경영시스템", "from": "2026.08.08", "to": "2029.08.07" },
+    { "code": "ISO 45001:2018", "name": "안전보건경영시스템", "from": "2026.08.08", "to": "2029.08.07" }
+  ],
+  "certBody": "삼성표준인증원(SSR)",
+  "scope": "반도체 장비에 대한 기계기구(프레임) 제조",
+  "extra": ["벤처기업 인증"],
+  "certImage": { "file": "certs.jpg", "alt": "ISO 9001 · 14001 · 45001 인증서" },
+  "flow": [
+    { "label": "도면 검토" },
+    { "label": "견적" },
+    { "label": "계약 · 발주" },
+    { "label": "작업지시" },
+    { "label": "절단 · 가공" },
+    { "label": "조립" },
+    { "label": "공정검사", "highlight": true },
+    { "label": "출하검사", "highlight": true },
+    { "label": "출하", "end": true }
+  ],
+  "flowNote": "공정 · 출하 단계마다 측정 데이터와 검사 성적서를 남겨 추적 가능한 품질을 제공합니다."
+}

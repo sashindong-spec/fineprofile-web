@@ -1,0 +1,45 @@
+---
+import ZoomImage from '../ZoomImage.astro';
+import { img } from '../../lib/images';
+
+interface Props {
+  item: {
+    slug: string; no: string; name: string; summary: string;
+    features: string[]; layout: string; images: { file: string; alt: string }[];
+  };
+  link?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { item, link = false, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const four = item.layout === 'four';
+---
+<article class="prod rv" aria-labelledby={`prod-${item.slug}`}>
+  <div class="prod-info">
+    <p class="no">{item.no}</p>
+    <H id={`prod-${item.slug}`}>{item.name}</H>
+    <p>{item.summary}</p>
+    <ul>{item.features.map((f) => <li>{f}</li>)}</ul>
+    {link && <a class="more" href={`/products/${item.slug}`}>{item.name} 자세히 보기 →</a>}
+  </div>
+  <div class={`prod-imgs ${four ? 'four' : ''}`}>
+    {item.images.map((p) => (
+      <ZoomImage src={img(p.file)} alt={p.alt} sizes={four ? '(max-width: 600px) 50vw, 200px' : '(max-width: 600px) 50vw, 270px'} />
+    ))}
+  </div>
+</article>
+
+<style>
+  .prod { display: flex; flex-wrap: wrap; gap: 40px; }
+  .prod-info { flex: 1 1 280px; min-width: 0; border-top: 2px solid var(--light-text); padding-top: 20px; }
+  .no { margin: 0; font-family: var(--font-en); font-size: 18px; font-weight: 700; color: var(--light-red); }
+  .prod-info :is(h2, h3) { margin: 8px 0 0; font-size: 28px; font-weight: 800; }
+  .prod-info > p:not(.no) { margin: 14px 0 0; font-size: 15px; line-height: 1.75; color: var(--light-muted); }
+  .prod-info ul { margin: 16px 0 0; padding: 0 0 0 18px; font-size: 14px; line-height: 1.8; color: var(--line); }
+  .prod-imgs { flex: 3 1 620px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .prod-imgs :global(.card) { aspect-ratio: 1 / 1; }
+  .prod-imgs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .prod-imgs.four :global(.card) { aspect-ratio: 3 / 4; }
+  .prod-imgs :global(picture) { height: 100%; }
+  @media (max-width: 600px) { .prod-imgs, .prod-imgs.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

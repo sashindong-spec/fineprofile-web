@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import nav from '../data/nav.json';
+import { img, } from '../lib/images';
+import { isActive } from '../lib/site';
+
+interface Props { quoteHref: string }
+const { quoteHref } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="화인프로파일 홈">
+      <Image src={img('logo.png')} alt="Fine Profile 화인프로파일" width={136} height={32} densities={[1, 2]} loading="eager" />
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <span class="i-open"><Icon name="menu" size={24} /></span>
+      <span class="i-close"><Icon name="close" size={24} /></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={isActive(path, n.href) ? 'page' : undefined}>{n.label}</a>
+      ))}
+      <a href={quoteHref} class="btn btn-red">견적 문의</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; top: 0; left: 0; right: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,.12); transition: background .3s, backdrop-filter .3s; }
+  .hdr.solid { background: rgba(14,15,17,.92); backdrop-filter: blur(10px); }
+  .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); }
+  .logo :global(img) { height: 32px; width: auto; }
+  .nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+  .nav a { color: var(--soft); text-decoration: none; }
+  .nav a:hover, .nav a[aria-current='page'] { color: #fff; }
+  .nav a[aria-current='page']:not(.btn) { box-shadow: inset 0 -2px 0 var(--red); padding-bottom: 4px; }
+  .nav .btn { min-height: 44px; padding: 0 20px; font-size: 15px; color: #fff; }
+  .menu-btn { display: none; background: none; border: 0; color: #fff; width: 44px; height: 44px; cursor: pointer; padding: 10px; }
+  .menu-btn .i-close { display: none; }
+  .menu-btn[aria-expanded='true'] .i-open { display: none; }
+  .menu-btn[aria-expanded='true'] .i-close { display: block; }
+  .menu-btn span { display: block; }
+
+  @media (max-width: 900px) {
+    .menu-btn { display: block; }
+    .nav {
+      position: fixed; top: var(--header-h); left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: rgba(14,15,17,.98); border-bottom: 1px solid var(--line);
+      padding: 8px 24px 24px; display: none;
+    }
+    .nav.open { display: flex; }
+    .nav a { padding: 14px 0; border-bottom: 1px solid #1f2124; font-size: 17px; }
+    .nav a[aria-current='page']:not(.btn) { box-shadow: none; color: var(--red-t); padding-bottom: 14px; }
+    .nav .btn { margin-top: 16px; justify-content: center; border: 0; }
+  }
+</style>
