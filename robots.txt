@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /contact/thanks
+Disallow: /contact/failed
+
+Sitemap: https://fineprofile.co.kr/sitemap-index.xml
