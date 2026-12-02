@@ -34,10 +34,23 @@ writeFileSync(join(dist, '.nojekyll'), '');
 const git = join(dist, '.git');
 if (existsSync(git)) rmSync(git, { recursive: true, force: true });
 run('git init -q -b gh-pages', dist);
+// 기존 gh-pages 위에 쌓아서 바뀐 파일만 올림 (전체 업로드보다 훨씬 작고 끊김에 강함)
+let hasRemote = true;
+try {
+  execSync(`git fetch -q --depth=1 ${remote} gh-pages`, { cwd: dist, stdio: 'ignore' });
+  run('git reset -q --soft FETCH_HEAD', dist);
+} catch {
+  hasRemote = false; // 첫 배포
+}
 run('git add -A', dist);
-run(`git -c user.name="deploy" -c user.email="deploy@users.noreply.github.com" commit -q -m "Deploy preview from ${sha}"`, dist);
-console.log('[deploy:gh] gh-pages 브랜치로 올립니다…');
-run(`git push -f ${remote} gh-pages`, dist);
+const dirty = execSync('git status --porcelain', { cwd: dist }).toString().trim();
+if (!dirty && hasRemote) {
+  console.log('[deploy:gh] 바뀐 내용이 없습니다.');
+} else {
+  run(`git -c user.name="deploy" -c user.email="deploy@users.noreply.github.com" commit -q -m "Deploy preview from ${sha}"`, dist);
+  console.log('[deploy:gh] gh-pages 브랜치로 올립니다…');
+  run(`git -c http.postBuffer=524288000 push ${remote} HEAD:gh-pages`, dist);
+}
 rmSync(git, { recursive: true, force: true });
 
 console.log('[deploy:gh] 완료 → https://sashindong-spec.github.io/fineprofile-web/ (반영까지 1~2분)');
