@@ -18,11 +18,9 @@
   "facilitiesIntro": {
     "eyebrow": "FACILITIES",
     "titleLines": ["절단부터 조립까지", "설비를 내재화했습니다"],
-    "text": "MCT 3대를 포함한 자체 가공 설비로 장척 프로파일(4,000mm급 가공 베드)까지 사내에서 처리합니다."
+    "text": "자체 가공 설비로 절단부터 조립까지 사내에서 처리합니다."
   },
   "facilities": [
-    { "name": "MCT 6.5호", "count": 2 },
-    { "name": "MCT (4000×550)", "count": 1 },
     { "name": "프로파일 절단기", "count": 1 },
     { "name": "프로파일 가공기", "count": 1 },
     { "name": "밀링 & 드릴", "count": 1 },
