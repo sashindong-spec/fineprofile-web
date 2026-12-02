@@ -43,7 +43,7 @@ npm run preview    # 만든 결과 미리보기
 
 | 바꾸고 싶은 것 | 파일 |
 |---|---|
-| 회사명, 전화, 이메일, 주소, 사업자번호 | `src/data/site.json` |
+| 회사명, 전화, 이메일, 주소, 사업자번호(비워 두면 표시 안 함) | `src/data/site.json` |
 | 첫 화면 문구·수치, 산업군 띠, 홍보영상 설명, 견적 문구 | `src/data/home.json` |
 | 회사소개 문단, 비전, 경영이념 | `src/data/about.json` |
 | 공정 6단계, 현장 사진, 생산설비 표 | `src/data/process.json` |
@@ -230,12 +230,9 @@ npm run deploy:gh
 
 | 항목 | 파일 |
 |---|---|
-| 사업자등록번호 | `src/data/site.json` → `bizNumber` |
 | 개인정보처리방침: 시행일, 보호책임자 성명·직책, 보유기간 확정 + **법률 검토** | `src/data/privacy.json` |
 | 조직도 | `src/pages/about.astro` (자료를 받으면 섹션 추가) |
 | 제품 상세 사양(치수·재질 등) | `src/pages/products/[slug].astro` |
-| 연혁 확인: ISO 14001이 2017년과 2022년 두 번 표기됨 | `src/data/clients.json` |
-| 고객사 표기 통일: 디에이테크놀러지 / 디에이테크놀로지 | `src/data/clients.json` |
 | 벤처기업 인증 유효기간 | `src/data/quality.json` |
 
 ---

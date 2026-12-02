@@ -3,18 +3,22 @@ import { Picture } from 'astro:assets';
 import process from '../../data/process.json';
 import { img } from '../../lib/images';
 ---
-<div class="photos rv">
+<div class="photos rv" style={`--n:${process.photos.length}`}>
   {process.photos.map((p) => (
     <figure class="card">
-      <Picture src={img(p.file)} alt={p.alt} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 900px) 50vw, 320px" loading="lazy" />
+      <Picture src={img(p.file)} alt={p.alt} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 900px) 100vw, 430px" loading="lazy" />
       <figcaption>{p.caption}</figcaption>
     </figure>
   ))}
 </div>
 
 <style>
-  .photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .photos { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   .photos .card { aspect-ratio: 4 / 3; }
   .photos :global(picture) { height: 100%; }
-  @media (max-width: 900px) { .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* 사진 수가 홀수면 마지막 사진을 가로로 넓게 */
+    .photos .card:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 16 / 9; }
+  }
 </style>

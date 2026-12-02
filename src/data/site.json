@@ -11,7 +11,7 @@
   "email": "fine@fineprofile.co.kr",
   "domain": "fineprofile.co.kr",
   "url": "https://fineprofile.co.kr",
-  "bizNumber": "[사업자번호 입력]",
+  "bizNumber": "",
   "factories": [
     {
       "id": "plant1",
