@@ -35,12 +35,16 @@ const git = join(dist, '.git');
 if (existsSync(git)) rmSync(git, { recursive: true, force: true });
 run('git init -q -b gh-pages', dist);
 // 기존 gh-pages 위에 쌓아서 바뀐 파일만 올림 (전체 업로드보다 훨씬 작고 끊김에 강함)
-let hasRemote = true;
-try {
-  execSync(`git fetch -q --depth=1 ${remote} gh-pages`, { cwd: dist, stdio: 'ignore' });
+const hasRemote = out(`git ls-remote --heads ${remote} gh-pages`) !== '';
+if (hasRemote) {
+  try {
+    run(`git fetch -q --depth=1 ${remote} gh-pages`, dist);
+  } catch {
+    rmSync(git, { recursive: true, force: true });
+    console.error('[deploy:gh] GitHub에서 기존 gh-pages를 받지 못했습니다. 인터넷 연결을 확인하고 다시 실행하세요.');
+    process.exit(1);
+  }
   run('git reset -q --soft FETCH_HEAD', dist);
-} catch {
-  hasRemote = false; // 첫 배포
 }
 run('git add -A', dist);
 const dirty = execSync('git status --porcelain', { cwd: dist }).toString().trim();
